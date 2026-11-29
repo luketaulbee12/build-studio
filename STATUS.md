@@ -55,6 +55,28 @@ log walls -> cobblestone base (~30%), bricks -> stone-brick base (16%); window f
 `python scripts/run_testset.py oldtrim "--learned 0"` and `... learned1 "--learned 1"`, then
 `python scripts/compare_sheet.py oldtrim learned1 out/testset/learned_cmp.jpg`; keep it if the set improves.
 
+## Shape habits (2026-11-28, Mac, branch `mine-more-habits`)
+`scripts/fetch_corpus.py` re-downloads every corpus source (~745 MB: game jar, grabcraft, team109, Hack337,
+CraftAssist) into `corpus/raw/`; `corpus.py` then gives the same 10,948 builds. Hack337's ~5,700 JSON
+blueprints are downloaded but not loaded (`.json` isn't in `corpus.LOADERS`; never was).
+`scripts/mine_shapes.py` -> `data/learned_shapes.json` (5,945 buildings, by footprint short side). Roof
+classifier checked by hand on the vanilla villages: taiga/snowy mostly gable, desert mostly flat, plains
+stair roofs pitched; large builds' "hip" is often "complex roof", not a true hip. Headline numbers:
+- Roofs: flat 27%, hip/complex 39%, gable 17%; flat gets more common the smaller the house (tiny: 47%).
+  Pitch median ~1.4 blocks up per block across (quartiles 1.0-2.0); shed ~0.5. Overhang: none 73%, 1 block
+  19%. Gable ridge runs along the long side 67%.
+- Windows: 1 wide 57% / 2 wide 25%; 1 tall 40% / 2 tall 35%; sill 2 rows above y0 (40%) - same as
+  detail.py; gap between windows mostly 1 (46%) or 3 (17%) - detail.py uses spacing 4 (gap 3); storey 4-5
+  rows; glass is ~10% of the outside wall.
+- Doors: one door 58%, double doors 23%; on the long wall 69%; near the centre (median offset 18% of the
+  half-wall); door bottom is usually y0+1 (on the floor, above the base row). Lintel: a different full block
+  36%, the wall block 33%, stairs 16%.
+- Mixing: walls are rarely one block. Main block is ~50-75% of the wall; e.g. oak_log walls mix in
+  cobblestone (51% of builds, scattered) and oak_planks (41%, bands); sandstone + smooth_sandstone bands.
+- Wall tops: flat roofs are capped with the wall block (41%), slabs (22%) or a rim of another block (20%);
+  pitched roofs end on stairs. Battlements are rare (2-6%), merlons 1 wide (56%) or 3 (23%), gaps 1 wide.
+Not used by the pipeline yet; wiring it into detail.py / planes2blocks.py needs the GPU PC for test-set runs.
+
 ## Build Studio
 "Build from picture" button (Inspiration section): runs this whole pipeline in the background (~2.5 min),
 then shows the blueprint (on the picked plot, or the Superflat preview) and it's in J in game.
