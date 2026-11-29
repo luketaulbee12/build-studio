@@ -2,7 +2,7 @@
 import json, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
+PY = sys.executable  # the project venv, on any OS
 for t in json.load(open(ROOT / "data" / "testset.json")):
     shape, painted = ROOT / "out" / f"{t['name']}_hunyuan.glb", ROOT / "out" / f"{t['name']}_painted.glb"
     if not shape.exists():

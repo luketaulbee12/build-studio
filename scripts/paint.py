@@ -34,6 +34,7 @@ def main(shape, picture, out):
     t = time.time()
     textured = pipe(mesh, image=image)
     print(f"painted in {time.time() - t:.1f}s; peak VRAM {torch.cuda.max_memory_allocated() / 1e9:.1f} GB")
+    # (NVIDIA only: Paint's rasteriser is CUDA code. Elsewhere pipeline.py uses project_paint.py instead.)
     textured.export(out)
     print("saved", out)
 

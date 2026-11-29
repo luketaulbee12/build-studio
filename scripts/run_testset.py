@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
+PY = sys.executable  # the project venv, on any OS
 OUT = ROOT / "out" / "testset"
 
 

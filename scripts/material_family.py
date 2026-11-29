@@ -9,6 +9,13 @@ import numpy as np
 from PIL import Image
 
 import os
+
+
+def _device():
+    from device import best  # cuda / mps / cpu, whatever this machine has
+    return best()
+
+
 _MODELS = Path(__file__).resolve().parent.parent / "models"
 MODEL = _MODELS / os.environ.get("CLIP_MODEL", "clip-vit-large-patch14"
                                  if (_MODELS / "clip-vit-large-patch14" / "model.safetensors").exists()
@@ -58,7 +65,7 @@ def _load():
     if _model is None:
         import torch
         from transformers import CLIPModel, CLIPProcessor
-        m = CLIPModel.from_pretrained(str(MODEL)).eval().to("cuda" if torch.cuda.is_available() else "cpu")
+        m = CLIPModel.from_pretrained(str(MODEL)).eval().to(_device())
         _model = (m, CLIPProcessor.from_pretrained(str(MODEL)))
     return _model
 
@@ -69,7 +76,7 @@ def _load_small():
         import torch
         from transformers import CLIPModel, CLIPProcessor
         path = str(_MODELS / "clip-vit-base-patch16")
-        mm = CLIPModel.from_pretrained(path).eval().to("cuda" if torch.cuda.is_available() else "cpu")
+        mm = CLIPModel.from_pretrained(path).eval().to(_device())
         _small = (mm, CLIPProcessor.from_pretrained(path))
     return _small
 
@@ -169,7 +176,7 @@ def is_minecraft(img):
     if _small is None:  # the small model separates screenshots from photos best (>= 0.98 vs <= 0.25 on the set)
         from transformers import CLIPModel, CLIPProcessor
         path = str(_MODELS / "clip-vit-base-patch16")
-        mm = CLIPModel.from_pretrained(path).eval().to("cuda" if torch.cuda.is_available() else "cpu")
+        mm = CLIPModel.from_pretrained(path).eval().to(_device())
         _small = (mm, CLIPProcessor.from_pretrained(path))
     m, proc = _small
     texts = ["a screenshot of a Minecraft build", "a blocky voxel video game render", "a photograph of a real building"]

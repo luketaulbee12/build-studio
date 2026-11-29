@@ -91,6 +91,40 @@ Good builds vs all: roofs pitched (flat 6% vs 27%), stair roofs 46% vs 30%, over
 log corners + cobblestone base on log walls, lintels are stairs 30% vs 16%, flat roofs capped with slabs.
 (Part of this is circular: the score rewards stairs/slabs.) Plain Planet Minecraft scraping is blocked by
 Cloudflare; hand-downloaded builds would need zip support in corpus.py.
+## Accuracy score + benchmark (2026-11-28)
+`scripts/accuracy.py gen.npz true.npz` scores a generated build against the real one block by block, after
+aligning (8 orientations, uniform scale +-10% from the footprint, small shifts): size, shape (F1 with a
+face-neighbour of slack), surface (same, outside skin only), material family, texture colour, block kind,
+roof type/pitch -> weighted overall (roof 0.2 and surface 0.25 weigh most). `--selftest` sanity checks:
+identical / turned+mirrored 1.00, materials swapped 0.91, 10% too big 0.80, top 40% cut off 0.78, solid box
+0.43, a different build 0.38.
+`scripts/benchmark.py`: `make` -> `data/benchmark.json` (40 good builds, spread by size; picture = render
+view 0). `run <tag> "<opts>" ...` runs the pipeline on each picture (needs the GPU PC; `build_from_model.py`
+now has `--save-npz`) and scores it; `baseline` = solid box of the main block: **0.463 overall** - the floor.
+**PICK UP HERE (GPU PC):** `python scripts/render_pairs.py` (if corpus/renders is missing), then
+`python scripts/benchmark.py run first "" "--learned 1"` for the pipeline's real score and the learned-trim test.
+Note `--width` is passed as the true long side; the pipeline reads it as the model's x extent, so the size
+score partly measures that hint.
+
+## Mac + PC (2026-11-28)
+The whole pipeline now runs on the Mac (M1 Pro, 16 GB) as well as the NVIDIA PC: `scripts/device.py` picks
+cuda / mps / cpu; stage launchers use the running Python (no `.venv/Scripts` paths); studio defaults to the
+OS's Minecraft folder (and falls back to the jar `fetch_corpus.py` downloads). Hunyuan Paint (CUDA-only) is
+replaced off-NVIDIA by `scripts/project_paint.py`: the picture projected onto the model through the fitted
+camera, hidden faces copy similar visible ones (`pipeline.py --paint auto|hunyuan|project`).
+First Mac run, benchmark build 1 (steampunk house, 10 wide): shape 3 min, colour 30 s, blocks 1.5 min;
+score 0.73 (floor 0.46): shape 0.93, roof 0.90, but material 0.07 - it built deepslate/stone where the house is
+cobblestone/oak/brick. Likely cause: projected colours carry the render's side shading (darker), so dark stone
+wins. Also: face-neighbour slack makes shape lenient on small builds - worth tightening for <12-wide builds.
+**PICK UP HERE:** run the benchmark (`python scripts/benchmark.py run first ""`, ~4-6 min per build on the Mac).
+
+## Writing builds as code (2026-11-29)
+The mesh pipeline gives blobs in one dark material (3 user-picked builds: strict IoU 0.22-0.37). Writing the build
+as a program gives crisp builder geometry: `scripts/demo_castle.py` (gothic castle from a prompt) and
+`scripts/builds/norman_castle.py` (from the user's Rochester-style screenshot, plus invented bailey + keep interior),
+both on the new parts library `scripts/buildkit.py`. Learnings and the product route (parts library -> JSON spec ->
+vision model writes the spec -> render-and-revise loop): **docs/picture-to-build-notes.md**.
+
 Known gaps: a few non-buildings still pass the filter (ships, portals); a faint band shows where the grass
 plane meets the sky; one biome tint for all grass/leaves; no shadows or ambient occlusion.
 

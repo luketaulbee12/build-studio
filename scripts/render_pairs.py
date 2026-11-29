@@ -309,14 +309,19 @@ class Blocks:
 
 # ------------------------------------------------------------------------------------------ meshing
 
-def mesh(blocks, palette, B):
-    """Vertex arrays (solid, translucent): float32 [n, 8] = xyz, uv, rgb; 4 verts per quad."""
+AO_LEVELS = np.array([0.52, 0.68, 0.84, 1.0], np.float32)
+
+
+def mesh(blocks, palette, B, ao=False):
+    """Vertex arrays (solid, translucent): float32 [n, 8] = xyz, uv, rgb; 4 verts per quad.
+    ao=True darkens face corners next to solid blocks (Minecraft-style smooth lighting / ambient occlusion)."""
     infos = [B.info(s) for s in palette]
     full_ids = np.array([i[2] for i in infos] + [False])
     names = [i[0] for i in infos]
     X, Y, Z = blocks.shape
     pad = np.pad(blocks, 1, constant_values=-1)
     pad_full = full_ids[np.where(pad >= 0, pad, len(infos))]
+    occ2 = np.pad(pad_full[1:-1, 1:-1, 1:-1], 2) if ao else None
     out = {False: [], True: []}
     for sid, (name, faces, _) in enumerate(infos):
         if not faces:
@@ -343,6 +348,20 @@ def mesh(blocks, palette, B):
             v[:, :, :3] = p[:, None, :] + fc["pos"][None]
             v[:, :, 3:5] = fc["uv"][None]
             v[:, :, 5:8] = fc["col"]
+            if ao and fc["cull"]:
+                n = np.array(DIRS[fc["cull"]])
+                tang = [i for i in range(3) if n[i] == 0]
+                base = p + 2 + n
+                for i in range(4):
+                    c = fc["pos"][i]
+                    ea = np.zeros(3, int); eb = np.zeros(3, int)
+                    ea[tang[0]] = 1 if c[tang[0]] > 0.5 else -1
+                    eb[tang[1]] = 1 if c[tang[1]] > 0.5 else -1
+                    s1 = occ2[tuple((base + ea).T)]
+                    s2 = occ2[tuple((base + eb).T)]
+                    cr = occ2[tuple((base + ea + eb).T)]
+                    level = np.where(s1 & s2, 0, 3 - (s1.astype(int) + s2 + cr))
+                    v[:, i, 5:8] *= AO_LEVELS[level][:, None]
             out[fc["translucent"]].append(v.reshape(-1, 8))
     cat = lambda l: np.concatenate(l) if l else np.zeros((0, 8), np.float32)
     return cat(out[False]), cat(out[True])
@@ -364,21 +383,46 @@ def ground(X, Z, margin, atlas):
 
 VS = """
 #version 330
-uniform mat4 mvp;
+uniform mat4 mvp; uniform mat4 light_mvp;
 in vec3 in_pos; in vec2 in_uv; in vec3 in_col;
-out vec2 uv; out vec3 col; out float dist;
+out vec2 uv; out vec3 col; out float dist; out vec4 lpos;
 uniform vec3 eye;
-void main() { gl_Position = mvp * vec4(in_pos, 1.0); uv = in_uv; col = in_col; dist = length(in_pos - eye); }
+void main() { gl_Position = mvp * vec4(in_pos, 1.0); uv = in_uv; col = in_col; dist = length(in_pos - eye);
+  lpos = light_mvp * vec4(in_pos, 1.0); }
+"""
+SHADOW_VS = """
+#version 330
+uniform mat4 light_mvp;
+in vec3 in_pos; in vec2 in_uv;
+out vec2 uv;
+void main() { gl_Position = light_mvp * vec4(in_pos, 1.0); uv = in_uv; }
+"""
+SHADOW_FS = """
+#version 330
+uniform sampler2D tex;
+in vec2 uv;
+void main() { if (texture(tex, uv).a < 0.5) discard; }
 """
 FS = """
 #version 330
 uniform sampler2D tex; uniform float alpha_cut; uniform vec3 fog_col; uniform float fog_far;
-in vec2 uv; in vec3 col; in float dist;
+uniform sampler2D shadow_map; uniform float use_shadow; uniform float shadow_dark;
+in vec2 uv; in vec3 col; in float dist; in vec4 lpos;
 out vec4 frag;
+float lit() {
+  vec3 p = lpos.xyz / lpos.w * 0.5 + 0.5;
+  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
+  vec2 ts = 1.0 / vec2(textureSize(shadow_map, 0));
+  float s = 0.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
+    s += (p.z - 0.0012 > texture(shadow_map, p.xy + vec2(i, j) * ts).r) ? 0.0 : 1.0;
+  return s / 9.0;
+}
 void main() {
   vec4 t = texture(tex, uv);
   if (t.a < alpha_cut) discard;
   vec3 c = t.rgb * col;
+  if (use_shadow > 0.5) c *= mix(shadow_dark, 1.0, lit());
   float f = clamp((dist - fog_far * 0.6) / (fog_far * 0.4), 0.0, 1.0);
   frag = vec4(mix(c, fog_col, f * 0.8), t.a);
 }
@@ -389,6 +433,14 @@ def perspective(fovy, aspect, near, far):
     f = 1 / math.tan(math.radians(fovy) / 2)
     return np.array([[f / aspect, 0, 0, 0], [0, f, 0, 0], [0, 0, (far + near) / (near - far), 2 * far * near / (near - far)],
                      [0, 0, -1, 0]], np.float32)
+
+
+def ortho(half, near, far):
+    m = np.eye(4, dtype=np.float32)
+    m[0, 0] = m[1, 1] = 1 / half
+    m[2, 2] = -2 / (far - near)
+    m[2, 3] = -(far + near) / (far - near)
+    return m
 
 
 def look_at(eye, target, up=(0, 1, 0)):
@@ -411,19 +463,31 @@ class Renderer:
         self.tex = self.ctx.texture((self.atlas.W, self.atlas.H), 4, self.atlas.image.tobytes())
         self.tex.filter = (moderngl.NEAREST, moderngl.NEAREST)
         self.prog = self.ctx.program(vertex_shader=VS, fragment_shader=FS)
+        self.sprog = self.ctx.program(vertex_shader=SHADOW_VS, fragment_shader=SHADOW_FS)
+        self.prog["tex"].value = 0
+        self.prog["shadow_map"].value = 1
+        self.shadow_tex = self.ctx.depth_texture((4096, 4096))
+        self.shadow_tex.compare_func = ""
+        self.shadow_tex.repeat_x = self.shadow_tex.repeat_y = False
+        self.shadow_fbo = self.ctx.framebuffer(depth_attachment=self.shadow_tex)
         ss = 2  # supersample, then downscale (cheap anti-aliasing)
         self.fbo = self.ctx.framebuffer(self.ctx.renderbuffer((size * ss, size * ss), 4, samples=0),
                                         self.ctx.depth_renderbuffer((size * ss, size * ss)))
         self.ss = ss
         self.moderngl = moderngl
 
-    def _draw(self, verts, alpha_cut, blend):
+    def _draw(self, verts, alpha_cut, blend, shadow_pass=False):
         if not len(verts):
             return
         n = len(verts) // 4
         idx = (np.arange(n, dtype=np.uint32)[:, None] * 4 + np.array([0, 1, 2, 0, 2, 3], np.uint32)).ravel()
         vbo = self.ctx.buffer(verts.astype(np.float32).tobytes())
         ibo = self.ctx.buffer(idx.tobytes())
+        if shadow_pass:
+            vao = self.ctx.vertex_array(self.sprog, [(vbo, "3f 2f 12x", "in_pos", "in_uv")], ibo)
+            vao.render()
+            vao.release(); vbo.release(); ibo.release()
+            return
         vao = self.ctx.vertex_array(self.prog, [(vbo, "3f 2f 3f", "in_pos", "in_uv", "in_col")], ibo)
         self.prog["alpha_cut"].value = alpha_cut
         if blend:
@@ -435,9 +499,31 @@ class Renderer:
             self.ctx.depth_mask = True
         vao.release(); vbo.release(); ibo.release()
 
-    def render(self, solid, trans, eye, target, fov, far, sky_top, sky_bottom):
+    def render(self, solid, trans, eye, target, fov, far, sky_top, sky_bottom, sun=None):
+        """sun: None (flat light, as for the corpus renders) or (direction toward the sun, scene centre,
+        scene radius, shadow darkness) to cast sun shadows."""
         S = self.size * self.ss
+        self.tex.use(0)
+        if sun is not None:
+            d, centre, radius, dark = sun
+            d = np.array(d, float); d /= np.linalg.norm(d)
+            centre = np.array(centre, float)
+            lmvp = ortho(radius, 0.1, radius * 4) @ look_at(centre + d * radius * 2, centre)
+            self.shadow_fbo.use()
+            self.ctx.viewport = (0, 0, 4096, 4096)
+            self.ctx.clear(depth=1.0)
+            self.ctx.enable(self.moderngl.DEPTH_TEST)
+            self.sprog["light_mvp"].write(lmvp.T.astype(np.float32).tobytes())
+            self._draw(solid, 0.5, False, shadow_pass=True)
+            self.prog["light_mvp"].write(lmvp.T.astype(np.float32).tobytes())
+            self.prog["use_shadow"].value = 1.0
+            self.prog["shadow_dark"].value = float(dark)
+            self.shadow_tex.use(1)
+        else:
+            self.prog["use_shadow"].value = 0.0
+            self.prog["light_mvp"].write(np.eye(4, dtype=np.float32).tobytes())
         self.fbo.use()
+        self.ctx.depth_func = "<="   # coplanar overlay faces (grass block sides) must pass the depth test
         self.ctx.viewport = (0, 0, S, S)
         self.ctx.clear(0, 0, 0, 1)
         self.ctx.enable(self.moderngl.DEPTH_TEST)

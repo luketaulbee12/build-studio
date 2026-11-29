@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--at", type=int, nargs=2, default=None, metavar=("X", "Z"))
     ap.add_argument("--world", default=None, help="world folder to read the ground from (with --at); without it the build sits on --ground")
     ap.add_argument("--out", default="out/dbg")
+    ap.add_argument("--save-npz", default=None, help="also save the build in corpus format (for scripts/accuracy.py)")
     a = ap.parse_args()
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -393,8 +394,28 @@ def main():
                                bg=(170, 200, 235))
         from PIL import Image as _I
         _I.fromarray(img).save(a.iso)
+    if a.save_npz:
+        save_npz(states, a.save_npz)
     if a.at:
         export(states, a)
+
+
+def save_npz(states, path):
+    """states {(x, y, z): block state} -> corpus format (blocks [x, y, z] palette index, -1 air; palette)."""
+    pts = np.array(list(states))
+    mn = pts.min(0)
+    shape = tuple(int(v) for v in pts.max(0) - mn + 1)
+    pal, index = [], {}
+    g = np.full(shape, -1, np.int32)
+    for p, s in states.items():
+        s = s if ":" in s else "minecraft:" + s
+        if s.split("[")[0] in ("minecraft:air", "minecraft:cave_air"):
+            continue
+        if s not in index:
+            index[s] = len(pal); pal.append(s)
+        g[tuple(int(v) for v in np.array(p) - mn)] = index[s]
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, blocks=g, palette=np.array(pal), source="pipeline")
 
 
 if __name__ == "__main__":
