@@ -77,6 +77,15 @@ stair roofs pitched; large builds' "hip" is often "complex roof", not a true hip
   pitched roofs end on stairs. Battlements are rare (2-6%), merlons 1 wide (56%) or 3 (23%), gaps 1 wide.
 Not used by the pipeline yet; wiring it into detail.py / planes2blocks.py needs the GPU PC for test-set runs.
 
+## Rendered picture/build pairs (2026-11-28)
+`scripts/render_pairs.py` renders every real building (is_building + a door + >= 15 wall blocks: 4,733 builds)
+from 4 angles with the game's own block models/textures (Python port of the studio's mesher, offscreen
+OpenGL; runs on the Mac's GPU, ~15 min for the set) -> `corpus/renders/` (18,932 pictures, 1.1 GB, not in
+git) + `manifest.jsonl` with each camera, so a pipeline result can be scored block by block against the true
+build. Sources: grabcraft 2,716, CraftAssist 1,596, Hack337 255, vanilla 162, team109 4.
+Known gaps: a few non-buildings still pass the filter (ships, portals); a faint band shows where the grass
+plane meets the sky; one biome tint for all grass/leaves; no shadows or ambient occlusion.
+
 ## Build Studio
 "Build from picture" button (Inspiration section): runs this whole pipeline in the background (~2.5 min),
 then shows the blueprint (on the picked plot, or the Superflat preview) and it's in J in game.
