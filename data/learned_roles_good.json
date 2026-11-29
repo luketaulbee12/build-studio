@@ -1,0 +1,2932 @@
+{
+ "buildings": 948,
+ "walls": {
+  "oak_log": {
+   "n": 162,
+   "corner": {
+    "choices": [
+     [
+      "oak_log",
+      0.745
+     ],
+     [
+      "cobblestone",
+      0.055
+     ],
+     [
+      "stone_bricks",
+      0.055
+     ],
+     [
+      "chiseled_stone_bricks",
+      0.036
+     ],
+     [
+      "white_wool",
+      0.027
+     ],
+     [
+      "oak_planks",
+      0.018
+     ]
+    ],
+    "seen": 110,
+    "differs": 0.255
+   },
+   "frame": {
+    "choices": [
+     [
+      "oak_log",
+      0.274
+     ],
+     [
+      "oak_planks",
+      0.168
+     ],
+     [
+      "white_wool",
+      0.142
+     ],
+     [
+      "spruce_planks",
+      0.088
+     ],
+     [
+      "cobblestone",
+      0.071
+     ],
+     [
+      "white_terracotta",
+      0.053
+     ]
+    ],
+    "seen": 113,
+    "differs": 0.726
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.432
+     ],
+     [
+      "stone_bricks",
+      0.126
+     ],
+     [
+      "oak_log",
+      0.126
+     ],
+     [
+      "smooth_stone",
+      0.105
+     ],
+     [
+      "cracked_stone_bricks",
+      0.042
+     ],
+     [
+      "terracotta",
+      0.032
+     ]
+    ],
+    "seen": 95,
+    "differs": 0.874
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      0.272
+     ],
+     [
+      "spruce_stairs",
+      0.243
+     ],
+     [
+      "spruce_slab",
+      0.096
+     ],
+     [
+      "stone_brick_stairs",
+      0.088
+     ],
+     [
+      "oak_slab",
+      0.074
+     ],
+     [
+      "brick_slab",
+      0.051
+     ]
+    ],
+    "seen": 136,
+    "differs": 1.0
+   }
+  },
+  "spruce_log": {
+   "n": 107,
+   "corner": {
+    "choices": [
+     [
+      "spruce_log",
+      0.675
+     ],
+     [
+      "stone_bricks",
+      0.091
+     ],
+     [
+      "spruce_planks",
+      0.065
+     ],
+     [
+      "black_terracotta",
+      0.052
+     ],
+     [
+      "cobblestone",
+      0.039
+     ],
+     [
+      "oak_planks",
+      0.039
+     ]
+    ],
+    "seen": 77,
+    "differs": 0.325
+   },
+   "frame": {
+    "choices": [
+     [
+      "spruce_planks",
+      0.227
+     ],
+     [
+      "spruce_log",
+      0.2
+     ],
+     [
+      "oak_planks",
+      0.173
+     ],
+     [
+      "cobblestone",
+      0.107
+     ],
+     [
+      "white_wool",
+      0.08
+     ],
+     [
+      "stone_bricks",
+      0.067
+     ]
+    ],
+    "seen": 75,
+    "differs": 0.8
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.283
+     ],
+     [
+      "stone_bricks",
+      0.25
+     ],
+     [
+      "spruce_log",
+      0.133
+     ],
+     [
+      "oak_planks",
+      0.083
+     ],
+     [
+      "white_wool",
+      0.033
+     ],
+     [
+      "bricks",
+      0.033
+     ]
+    ],
+    "seen": 60,
+    "differs": 0.867
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.341
+     ],
+     [
+      "oak_stairs",
+      0.171
+     ],
+     [
+      "spruce_slab",
+      0.098
+     ],
+     [
+      "jungle_stairs",
+      0.061
+     ],
+     [
+      "dark_oak_slab",
+      0.049
+     ],
+     [
+      "dark_oak_stairs",
+      0.049
+     ]
+    ],
+    "seen": 82,
+    "differs": 1.0
+   }
+  },
+  "stone_bricks": {
+   "n": 89,
+   "corner": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.358
+     ],
+     [
+      "oak_log",
+      0.208
+     ],
+     [
+      "spruce_log",
+      0.151
+     ],
+     [
+      "oak_planks",
+      0.075
+     ],
+     [
+      "cobblestone",
+      0.038
+     ],
+     [
+      "dark_oak_log",
+      0.019
+     ]
+    ],
+    "seen": 53,
+    "differs": 0.642
+   },
+   "frame": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.422
+     ],
+     [
+      "oak_planks",
+      0.109
+     ],
+     [
+      "oak_log",
+      0.078
+     ],
+     [
+      "white_wool",
+      0.078
+     ],
+     [
+      "spruce_log",
+      0.062
+     ],
+     [
+      "cobblestone",
+      0.062
+     ]
+    ],
+    "seen": 64,
+    "differs": 0.578
+   },
+   "base": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.294
+     ],
+     [
+      "sandstone",
+      0.157
+     ],
+     [
+      "cobblestone",
+      0.137
+     ],
+     [
+      "smooth_stone",
+      0.078
+     ],
+     [
+      "spruce_planks",
+      0.059
+     ],
+     [
+      "spruce_log",
+      0.059
+     ]
+    ],
+    "seen": 51,
+    "differs": 0.706
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.191
+     ],
+     [
+      "stone_brick_stairs",
+      0.191
+     ],
+     [
+      "oak_stairs",
+      0.176
+     ],
+     [
+      "spruce_slab",
+      0.147
+     ],
+     [
+      "oak_slab",
+      0.074
+     ],
+     [
+      "dark_oak_stairs",
+      0.044
+     ]
+    ],
+    "seen": 68,
+    "differs": 1.0
+   }
+  },
+  "spruce_planks": {
+   "n": 86,
+   "corner": {
+    "choices": [
+     [
+      "spruce_log",
+      0.214
+     ],
+     [
+      "oak_log",
+      0.214
+     ],
+     [
+      "dark_oak_log",
+      0.143
+     ],
+     [
+      "spruce_planks",
+      0.089
+     ],
+     [
+      "cobblestone",
+      0.071
+     ],
+     [
+      "bookshelf",
+      0.036
+     ]
+    ],
+    "seen": 56,
+    "differs": 0.911
+   },
+   "frame": {
+    "choices": [
+     [
+      "spruce_planks",
+      0.463
+     ],
+     [
+      "spruce_log",
+      0.093
+     ],
+     [
+      "dark_oak_log",
+      0.074
+     ],
+     [
+      "stone_bricks",
+      0.074
+     ],
+     [
+      "oak_log",
+      0.074
+     ],
+     [
+      "cobblestone",
+      0.074
+     ]
+    ],
+    "seen": 54,
+    "differs": 0.537
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.204
+     ],
+     [
+      "spruce_planks",
+      0.167
+     ],
+     [
+      "stone_bricks",
+      0.148
+     ],
+     [
+      "white_wool",
+      0.074
+     ],
+     [
+      "oak_log",
+      0.056
+     ],
+     [
+      "sandstone",
+      0.037
+     ]
+    ],
+    "seen": 54,
+    "differs": 0.833
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.452
+     ],
+     [
+      "spruce_slab",
+      0.137
+     ],
+     [
+      "dark_oak_slab",
+      0.096
+     ],
+     [
+      "stone_brick_stairs",
+      0.068
+     ],
+     [
+      "brick_stairs",
+      0.055
+     ],
+     [
+      "oak_stairs",
+      0.041
+     ]
+    ],
+    "seen": 73,
+    "differs": 1.0
+   }
+  },
+  "oak_planks": {
+   "n": 82,
+   "corner": {
+    "choices": [
+     [
+      "oak_log",
+      0.357
+     ],
+     [
+      "oak_planks",
+      0.196
+     ],
+     [
+      "spruce_log",
+      0.125
+     ],
+     [
+      "quartz_pillar",
+      0.089
+     ],
+     [
+      "bricks",
+      0.054
+     ],
+     [
+      "cobblestone",
+      0.036
+     ]
+    ],
+    "seen": 56,
+    "differs": 0.804
+   },
+   "frame": {
+    "choices": [
+     [
+      "oak_planks",
+      0.228
+     ],
+     [
+      "spruce_log",
+      0.211
+     ],
+     [
+      "spruce_planks",
+      0.105
+     ],
+     [
+      "stone_bricks",
+      0.088
+     ],
+     [
+      "oak_log",
+      0.088
+     ],
+     [
+      "white_wool",
+      0.07
+     ]
+    ],
+    "seen": 57,
+    "differs": 0.772
+   },
+   "base": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.259
+     ],
+     [
+      "birch_planks",
+      0.222
+     ],
+     [
+      "cobblestone",
+      0.167
+     ],
+     [
+      "oak_planks",
+      0.093
+     ],
+     [
+      "spruce_planks",
+      0.074
+     ],
+     [
+      "oak_log",
+      0.037
+     ]
+    ],
+    "seen": 54,
+    "differs": 0.907
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      0.411
+     ],
+     [
+      "oak_slab",
+      0.178
+     ],
+     [
+      "stone_brick_stairs",
+      0.096
+     ],
+     [
+      "cobblestone_stairs",
+      0.082
+     ],
+     [
+      "spruce_slab",
+      0.055
+     ],
+     [
+      "stone_brick_slab",
+      0.055
+     ]
+    ],
+    "seen": 73,
+    "differs": 1.0
+   }
+  },
+  "cobblestone": {
+   "n": 71,
+   "corner": {
+    "choices": [
+     [
+      "oak_log",
+      0.34
+     ],
+     [
+      "cobblestone",
+      0.16
+     ],
+     [
+      "stone_bricks",
+      0.14
+     ],
+     [
+      "spruce_log",
+      0.14
+     ],
+     [
+      "oak_planks",
+      0.08
+     ],
+     [
+      "dark_oak_log",
+      0.06
+     ]
+    ],
+    "seen": 50,
+    "differs": 0.84
+   },
+   "frame": {
+    "choices": [
+     [
+      "cobblestone",
+      0.353
+     ],
+     [
+      "spruce_planks",
+      0.137
+     ],
+     [
+      "stone_bricks",
+      0.098
+     ],
+     [
+      "dark_oak_log",
+      0.078
+     ],
+     [
+      "oak_planks",
+      0.059
+     ],
+     [
+      "spruce_log",
+      0.059
+     ]
+    ],
+    "seen": 51,
+    "differs": 0.647
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.488
+     ],
+     [
+      "stone_bricks",
+      0.146
+     ],
+     [
+      "sandstone",
+      0.098
+     ],
+     [
+      "spruce_planks",
+      0.049
+     ],
+     [
+      "oak_planks",
+      0.049
+     ],
+     [
+      "oak_log",
+      0.049
+     ]
+    ],
+    "seen": 41,
+    "differs": 0.512
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      0.259
+     ],
+     [
+      "spruce_slab",
+      0.172
+     ],
+     [
+      "spruce_stairs",
+      0.155
+     ],
+     [
+      "stone_brick_stairs",
+      0.103
+     ],
+     [
+      "cobblestone_stairs",
+      0.086
+     ],
+     [
+      "brick_stairs",
+      0.052
+     ]
+    ],
+    "seen": 58,
+    "differs": 1.0
+   }
+  },
+  "dark_oak_planks": {
+   "n": 37,
+   "corner": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.517
+     ],
+     [
+      "acacia_log",
+      0.172
+     ],
+     [
+      "oak_planks",
+      0.103
+     ],
+     [
+      "stripped_spruce_log",
+      0.069
+     ],
+     [
+      "dark_oak_planks",
+      0.069
+     ],
+     [
+      "stripped_dark_oak_log",
+      0.034
+     ]
+    ],
+    "seen": 29,
+    "differs": 0.931
+   },
+   "frame": {
+    "choices": [
+     [
+      "dark_oak_planks",
+      0.429
+     ],
+     [
+      "acacia_log",
+      0.179
+     ],
+     [
+      "oak_planks",
+      0.107
+     ],
+     [
+      "stone_bricks",
+      0.071
+     ],
+     [
+      "smooth_stone",
+      0.071
+     ],
+     [
+      "white_wool",
+      0.071
+     ]
+    ],
+    "seen": 28,
+    "differs": 0.571
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.238
+     ],
+     [
+      "dark_oak_planks",
+      0.238
+     ],
+     [
+      "andesite",
+      0.143
+     ],
+     [
+      "spruce_log",
+      0.095
+     ],
+     [
+      "dark_oak_log",
+      0.095
+     ],
+     [
+      "smooth_stone",
+      0.048
+     ]
+    ],
+    "seen": 21,
+    "differs": 0.762
+   },
+   "roof": {
+    "choices": [
+     [
+      "dark_oak_stairs",
+      0.4
+     ],
+     [
+      "cobblestone_stairs",
+      0.333
+     ],
+     [
+      "dark_oak_slab",
+      0.167
+     ],
+     [
+      "quartz_slab",
+      0.067
+     ],
+     [
+      "stone_brick_stairs",
+      0.033
+     ]
+    ],
+    "seen": 30,
+    "differs": 1.0
+   }
+  },
+  "dark_oak_log": {
+   "n": 29,
+   "corner": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.722
+     ],
+     [
+      "white_concrete",
+      0.056
+     ],
+     [
+      "nether_bricks",
+      0.056
+     ],
+     [
+      "stone_bricks",
+      0.056
+     ],
+     [
+      "terracotta",
+      0.056
+     ],
+     [
+      "cobblestone",
+      0.056
+     ]
+    ],
+    "seen": 18,
+    "differs": 0.278
+   },
+   "frame": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.25
+     ],
+     [
+      "oak_planks",
+      0.15
+     ],
+     [
+      "stone_bricks",
+      0.1
+     ],
+     [
+      "cobblestone",
+      0.1
+     ],
+     [
+      "spruce_planks",
+      0.1
+     ],
+     [
+      "stripped_spruce_log",
+      0.05
+     ]
+    ],
+    "seen": 20,
+    "differs": 0.75
+   },
+   "base": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.118
+     ],
+     [
+      "dark_oak_log",
+      0.118
+     ],
+     [
+      "spruce_planks",
+      0.118
+     ],
+     [
+      "polished_diorite",
+      0.118
+     ],
+     [
+      "mossy_cobblestone",
+      0.059
+     ],
+     [
+      "dark_oak_planks",
+      0.059
+     ]
+    ],
+    "seen": 17,
+    "differs": 0.882
+   },
+   "roof": {
+    "choices": [
+     [
+      "nether_brick_slab",
+      0.211
+     ],
+     [
+      "dark_oak_stairs",
+      0.158
+     ],
+     [
+      "oak_stairs",
+      0.158
+     ],
+     [
+      "spruce_stairs",
+      0.158
+     ],
+     [
+      "spruce_slab",
+      0.158
+     ],
+     [
+      "nether_brick_stairs",
+      0.053
+     ]
+    ],
+    "seen": 19,
+    "differs": 1.0
+   }
+  },
+  "bricks": {
+   "n": 28,
+   "corner": {
+    "choices": [
+     [
+      "bricks",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.167
+     ],
+     [
+      "oak_log",
+      0.167
+     ],
+     [
+      "smooth_stone",
+      0.111
+     ],
+     [
+      "spruce_log",
+      0.056
+     ],
+     [
+      "white_wool",
+      0.056
+     ]
+    ],
+    "seen": 18,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "bricks",
+      0.2
+     ],
+     [
+      "white_wool",
+      0.15
+     ],
+     [
+      "spruce_planks",
+      0.15
+     ],
+     [
+      "smooth_stone",
+      0.1
+     ],
+     [
+      "end_stone_bricks",
+      0.05
+     ],
+     [
+      "jungle_log",
+      0.05
+     ]
+    ],
+    "seen": 20,
+    "differs": 0.8
+   },
+   "base": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.273
+     ],
+     [
+      "bricks",
+      0.182
+     ],
+     [
+      "cobblestone",
+      0.091
+     ],
+     [
+      "stripped_spruce_log",
+      0.045
+     ],
+     [
+      "cyan_wool",
+      0.045
+     ],
+     [
+      "gray_concrete",
+      0.045
+     ]
+    ],
+    "seen": 22,
+    "differs": 0.818
+   },
+   "roof": {
+    "choices": [
+     [
+      "brick_slab",
+      0.217
+     ],
+     [
+      "brick_stairs",
+      0.174
+     ],
+     [
+      "oak_stairs",
+      0.13
+     ],
+     [
+      "stone_brick_stairs",
+      0.087
+     ],
+     [
+      "spruce_stairs",
+      0.087
+     ],
+     [
+      "smooth_stone_slab",
+      0.087
+     ]
+    ],
+    "seen": 23,
+    "differs": 1.0
+   }
+  },
+  "white_wool": {
+   "n": 21,
+   "corner": {
+    "choices": [
+     [
+      "spruce_log",
+      0.412
+     ],
+     [
+      "oak_log",
+      0.118
+     ],
+     [
+      "oak_planks",
+      0.118
+     ],
+     [
+      "sandstone",
+      0.118
+     ],
+     [
+      "smooth_stone",
+      0.059
+     ],
+     [
+      "dark_oak_log",
+      0.059
+     ]
+    ],
+    "seen": 17,
+    "differs": 0.941
+   },
+   "frame": {
+    "choices": [
+     [
+      "white_wool",
+      0.714
+     ],
+     [
+      "oak_log",
+      0.143
+     ],
+     [
+      "smooth_stone",
+      0.071
+     ],
+     [
+      "oak_planks",
+      0.071
+     ]
+    ],
+    "seen": 14,
+    "differs": 0.286
+   },
+   "base": {
+    "choices": [
+     [
+      "smooth_stone",
+      0.267
+     ],
+     [
+      "cobblestone",
+      0.267
+     ],
+     [
+      "spruce_log",
+      0.133
+     ],
+     [
+      "polished_deepslate",
+      0.067
+     ],
+     [
+      "oak_log",
+      0.067
+     ],
+     [
+      "white_wool",
+      0.067
+     ]
+    ],
+    "seen": 15,
+    "differs": 0.933
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      0.5
+     ],
+     [
+      "spruce_slab",
+      0.167
+     ],
+     [
+      "smooth_stone_slab",
+      0.111
+     ],
+     [
+      "cobblestone_stairs",
+      0.111
+     ],
+     [
+      "dark_oak_slab",
+      0.056
+     ],
+     [
+      "spruce_stairs",
+      0.056
+     ]
+    ],
+    "seen": 18,
+    "differs": 1.0
+   }
+  },
+  "birch_planks": {
+   "n": 15,
+   "corner": {
+    "choices": [
+     [
+      "birch_planks",
+      0.2
+     ],
+     [
+      "spruce_log",
+      0.2
+     ],
+     [
+      "oak_log",
+      0.2
+     ],
+     [
+      "dark_oak_log",
+      0.2
+     ],
+     [
+      "dark_oak_planks",
+      0.1
+     ],
+     [
+      "spruce_planks",
+      0.1
+     ]
+    ],
+    "seen": 10,
+    "differs": 0.8
+   },
+   "frame": {
+    "choices": [
+     [
+      "birch_planks",
+      0.231
+     ],
+     [
+      "spruce_log",
+      0.154
+     ],
+     [
+      "spruce_planks",
+      0.154
+     ],
+     [
+      "dark_oak_log",
+      0.154
+     ],
+     [
+      "cobblestone",
+      0.077
+     ],
+     [
+      "oak_planks",
+      0.077
+     ]
+    ],
+    "seen": 13,
+    "differs": 0.769
+   },
+   "base": {
+    "choices": [
+     [
+      "andesite",
+      0.333
+     ],
+     [
+      "cobblestone",
+      0.222
+     ],
+     [
+      "black_concrete",
+      0.111
+     ],
+     [
+      "spruce_log",
+      0.111
+     ],
+     [
+      "spruce_planks",
+      0.111
+     ],
+     [
+      "smooth_stone",
+      0.111
+     ]
+    ],
+    "seen": 9,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "cobblestone_stairs",
+      0.222
+     ],
+     [
+      "dark_oak_stairs",
+      0.111
+     ],
+     [
+      "blackstone_stairs",
+      0.111
+     ],
+     [
+      "dark_oak_slab",
+      0.111
+     ],
+     [
+      "polished_blackstone_brick_slab",
+      0.111
+     ],
+     [
+      "birch_stairs",
+      0.111
+     ]
+    ],
+    "seen": 9,
+    "differs": 1.0
+   }
+  },
+  "sandstone": {
+   "n": 14,
+   "corner": {
+    "choices": [
+     [
+      "sandstone",
+      0.636
+     ],
+     [
+      "spruce_log",
+      0.273
+     ],
+     [
+      "black_wool",
+      0.091
+     ]
+    ],
+    "seen": 11,
+    "differs": 0.364
+   },
+   "frame": {
+    "choices": [
+     [
+      "sandstone",
+      0.75
+     ],
+     [
+      "spruce_planks",
+      0.25
+     ]
+    ],
+    "seen": 8,
+    "differs": 0.25
+   },
+   "base": {
+    "choices": [
+     [
+      "sandstone",
+      0.286
+     ],
+     [
+      "smooth_stone",
+      0.286
+     ],
+     [
+      "cobblestone",
+      0.286
+     ],
+     [
+      "bricks",
+      0.143
+     ]
+    ],
+    "seen": 7,
+    "differs": 0.714
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      0.214
+     ],
+     [
+      "sandstone_stairs",
+      0.143
+     ],
+     [
+      "quartz_slab",
+      0.143
+     ],
+     [
+      "oak_slab",
+      0.143
+     ],
+     [
+      "stone_brick_stairs",
+      0.143
+     ],
+     [
+      "sandstone_slab",
+      0.071
+     ]
+    ],
+    "seen": 14,
+    "differs": 1.0
+   }
+  },
+  "nether_bricks": {
+   "n": 13,
+   "corner": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.6
+     ],
+     [
+      "spruce_log",
+      0.3
+     ],
+     [
+      "oak_log",
+      0.1
+     ]
+    ],
+    "seen": 10,
+    "differs": 1.0
+   },
+   "frame": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.273
+     ],
+     [
+      "spruce_log",
+      0.273
+     ],
+     [
+      "gray_wool",
+      0.182
+     ],
+     [
+      "oak_planks",
+      0.091
+     ],
+     [
+      "cyan_terracotta",
+      0.091
+     ],
+     [
+      "cobblestone",
+      0.091
+     ]
+    ],
+    "seen": 11,
+    "differs": 1.0
+   },
+   "base": {
+    "choices": [
+     [
+      "cobblestone",
+      0.3
+     ],
+     [
+      "spruce_planks",
+      0.2
+     ],
+     [
+      "stone_bricks",
+      0.2
+     ],
+     [
+      "sandstone",
+      0.1
+     ],
+     [
+      "nether_bricks",
+      0.1
+     ],
+     [
+      "cyan_terracotta",
+      0.1
+     ]
+    ],
+    "seen": 10,
+    "differs": 0.9
+   },
+   "roof": {
+    "choices": [
+     [
+      "nether_brick_stairs",
+      0.583
+     ],
+     [
+      "jungle_stairs",
+      0.333
+     ],
+     [
+      "spruce_slab",
+      0.083
+     ]
+    ],
+    "seen": 12,
+    "differs": 1.0
+   }
+  },
+  "stripped_spruce_log": {
+   "n": 12,
+   "corner": {
+    "choices": [
+     [
+      "stripped_spruce_log",
+      0.818
+     ],
+     [
+      "stripped_dark_oak_log",
+      0.091
+     ],
+     [
+      "deepslate_bricks",
+      0.091
+     ]
+    ],
+    "seen": 11,
+    "differs": 0.182
+   },
+   "frame": {
+    "choices": [
+     [
+      "stripped_spruce_log",
+      0.3
+     ],
+     [
+      "spruce_planks",
+      0.2
+     ],
+     [
+      "diorite",
+      0.1
+     ],
+     [
+      "stripped_oak_wood",
+      0.1
+     ],
+     [
+      "oak_log",
+      0.1
+     ],
+     [
+      "stripped_oak_log",
+      0.1
+     ]
+    ],
+    "seen": 10,
+    "differs": 0.7
+   },
+   "base": {
+    "choices": [
+     [
+      "stripped_spruce_log",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.167
+     ],
+     [
+      "oak_planks",
+      0.167
+     ],
+     [
+      "oak_log",
+      0.167
+     ],
+     [
+      "mud_bricks",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 0.667
+   },
+   "roof": {
+    "choices": [
+     [
+      "stone_brick_stairs",
+      0.25
+     ],
+     [
+      "spruce_stairs",
+      0.25
+     ],
+     [
+      "granite_stairs",
+      0.125
+     ],
+     [
+      "spruce_slab",
+      0.125
+     ],
+     [
+      "cobbled_deepslate_stairs",
+      0.125
+     ],
+     [
+      "deepslate_brick_slab",
+      0.125
+     ]
+    ],
+    "seen": 8,
+    "differs": 1.0
+   }
+  },
+  "jungle_planks": {
+   "n": 12,
+   "corner": {
+    "choices": [
+     [
+      "oak_log",
+      0.25
+     ],
+     [
+      "jungle_planks",
+      0.25
+     ],
+     [
+      "cobblestone",
+      0.25
+     ],
+     [
+      "spruce_log",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.75
+   },
+   "frame": {
+    "choices": [
+     [
+      "jungle_planks",
+      0.5
+     ],
+     [
+      "oak_planks",
+      0.25
+     ],
+     [
+      "stone_bricks",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.5
+   },
+   "base": {
+    "choices": [
+     [
+      "jungle_log",
+      0.2
+     ],
+     [
+      "oak_planks",
+      0.2
+     ],
+     [
+      "spruce_log",
+      0.2
+     ],
+     [
+      "nether_bricks",
+      0.2
+     ],
+     [
+      "oak_log",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "jungle_stairs",
+      0.25
+     ],
+     [
+      "spruce_stairs",
+      0.167
+     ],
+     [
+      "cobblestone_slab",
+      0.083
+     ],
+     [
+      "jungle_slab",
+      0.083
+     ],
+     [
+      "birch_stairs",
+      0.083
+     ],
+     [
+      "smooth_stone_slab",
+      0.083
+     ]
+    ],
+    "seen": 12,
+    "differs": 1.0
+   }
+  },
+  "bone_block": {
+   "n": 12,
+   "corner": {
+    "choices": [
+     [
+      "dark_oak_log",
+      0.818
+     ],
+     [
+      "bone_block",
+      0.182
+     ]
+    ],
+    "seen": 11,
+    "differs": 0.818
+   },
+   "frame": {
+    "choices": [
+     [
+      "bone_block",
+      1.0
+     ]
+    ],
+    "seen": 1,
+    "differs": 0.0
+   },
+   "base": {
+    "choices": [
+     [
+      "bone_block",
+      0.714
+     ],
+     [
+      "cobblestone",
+      0.143
+     ],
+     [
+      "spruce_planks",
+      0.143
+     ]
+    ],
+    "seen": 7,
+    "differs": 0.286
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_slab",
+      1.0
+     ]
+    ],
+    "seen": 12,
+    "differs": 1.0
+   }
+  },
+  "quartz_block": {
+   "n": 10,
+   "corner": {
+    "choices": [
+     [
+      "quartz_block",
+      0.667
+     ],
+     [
+      "gray_terracotta",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.333
+   },
+   "frame": {
+    "choices": [
+     [
+      "quartz_block",
+      0.625
+     ],
+     [
+      "red_terracotta",
+      0.125
+     ],
+     [
+      "smooth_stone",
+      0.125
+     ],
+     [
+      "dark_oak_planks",
+      0.125
+     ]
+    ],
+    "seen": 8,
+    "differs": 0.375
+   },
+   "base": {
+    "choices": [
+     [
+      "quartz_block",
+      0.333
+     ],
+     [
+      "oak_planks",
+      0.167
+     ],
+     [
+      "red_terracotta",
+      0.167
+     ],
+     [
+      "blue_wool",
+      0.167
+     ],
+     [
+      "smooth_stone",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 0.667
+   },
+   "roof": {
+    "choices": [
+     [
+      "quartz_slab",
+      0.5
+     ],
+     [
+      "smooth_stone_slab",
+      0.25
+     ],
+     [
+      "oak_slab",
+      0.125
+     ],
+     [
+      "quartz_stairs",
+      0.125
+     ]
+    ],
+    "seen": 8,
+    "differs": 1.0
+   }
+  },
+  "quartz_pillar": {
+   "n": 8,
+   "corner": {
+    "choices": [
+     [
+      "quartz_pillar",
+      0.714
+     ],
+     [
+      "stone_bricks",
+      0.143
+     ],
+     [
+      "bricks",
+      0.143
+     ]
+    ],
+    "seen": 7,
+    "differs": 0.286
+   },
+   "frame": {
+    "choices": [
+     [
+      "quartz_pillar",
+      0.8
+     ],
+     [
+      "stone_bricks",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 0.2
+   },
+   "base": {
+    "choices": [
+     [
+      "birch_planks",
+      0.375
+     ],
+     [
+      "stone_bricks",
+      0.25
+     ],
+     [
+      "polished_granite",
+      0.125
+     ],
+     [
+      "smooth_stone",
+      0.125
+     ],
+     [
+      "andesite",
+      0.125
+     ]
+    ],
+    "seen": 8,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "stone_brick_slab",
+      0.333
+     ],
+     [
+      "oak_slab",
+      0.333
+     ],
+     [
+      "quartz_slab",
+      0.167
+     ],
+     [
+      "spruce_stairs",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 1.0
+   }
+  },
+  "yellow_terracotta": {
+   "n": 8,
+   "corner": {
+    "choices": [
+     [
+      "yellow_terracotta",
+      0.6
+     ],
+     [
+      "quartz_pillar",
+      0.2
+     ],
+     [
+      "lime_terracotta",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 0.4
+   },
+   "frame": {
+    "choices": [
+     [
+      "yellow_terracotta",
+      0.714
+     ],
+     [
+      "acacia_log",
+      0.286
+     ]
+    ],
+    "seen": 7,
+    "differs": 0.286
+   },
+   "base": {
+    "choices": [
+     [
+      "yellow_terracotta",
+      0.4
+     ],
+     [
+      "stone_bricks",
+      0.2
+     ],
+     [
+      "note_block",
+      0.2
+     ],
+     [
+      "acacia_log",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 0.6
+   },
+   "roof": {
+    "choices": [
+     [
+      "acacia_slab",
+      0.333
+     ],
+     [
+      "quartz_slab",
+      0.167
+     ],
+     [
+      "oak_slab",
+      0.167
+     ],
+     [
+      "spruce_slab",
+      0.167
+     ],
+     [
+      "quartz_stairs",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 1.0
+   }
+  },
+  "brown_terracotta": {
+   "n": 8,
+   "corner": {
+    "choices": [
+     [
+      "brown_terracotta",
+      0.333
+     ],
+     [
+      "cobblestone",
+      0.333
+     ],
+     [
+      "spruce_log",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "white_terracotta",
+      0.833
+     ],
+     [
+      "chiseled_sandstone",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 1.0
+   },
+   "base": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.714
+     ],
+     [
+      "sandstone",
+      0.143
+     ],
+     [
+      "purple_wool",
+      0.143
+     ]
+    ],
+    "seen": 7,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.75
+     ],
+     [
+      "acacia_stairs",
+      0.125
+     ],
+     [
+      "dark_oak_slab",
+      0.125
+     ]
+    ],
+    "seen": 8,
+    "differs": 1.0
+   }
+  },
+  "acacia_log": {
+   "n": 7,
+   "corner": {
+    "choices": [
+     [
+      "acacia_log",
+      1.0
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.0
+   },
+   "frame": {
+    "choices": [
+     [
+      "spruce_planks",
+      0.5
+     ],
+     [
+      "acacia_log",
+      0.333
+     ],
+     [
+      "polished_andesite",
+      0.167
+     ]
+    ],
+    "seen": 6,
+    "differs": 0.667
+   },
+   "base": {
+    "choices": [
+     [
+      "jungle_planks",
+      0.5
+     ],
+     [
+      "acacia_log",
+      0.25
+     ],
+     [
+      "cobblestone",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.75
+   },
+   "roof": {
+    "choices": [
+     [
+      "dark_oak_slab",
+      0.429
+     ],
+     [
+      "stone_brick_stairs",
+      0.143
+     ],
+     [
+      "stone_brick_slab",
+      0.143
+     ],
+     [
+      "oak_stairs",
+      0.143
+     ],
+     [
+      "birch_stairs",
+      0.143
+     ]
+    ],
+    "seen": 7,
+    "differs": 1.0
+   }
+  },
+  "andesite": {
+   "n": 5,
+   "corner": {
+    "choices": [
+     [
+      "andesite",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.333
+     ],
+     [
+      "stripped_spruce_log",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "tuff",
+      0.5
+     ],
+     [
+      "smooth_sandstone",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   },
+   "base": {
+    "choices": [
+     [
+      "green_concrete_powder",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.333
+     ],
+     [
+      "smooth_stone",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "deepslate_brick_stairs",
+      0.4
+     ],
+     [
+      "dark_oak_stairs",
+      0.2
+     ],
+     [
+      "spruce_stairs",
+      0.2
+     ],
+     [
+      "stone_slab",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 1.0
+   }
+  },
+  "smooth_sandstone": {
+   "n": 5,
+   "corner": {
+    "choices": [
+     [
+      "smooth_sandstone",
+      0.667
+     ],
+     [
+      "sandstone",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.333
+   },
+   "frame": {
+    "choices": [
+     [
+      "spruce_planks",
+      0.5
+     ],
+     [
+      "tuff",
+      0.25
+     ],
+     [
+      "smooth_sandstone",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.75
+   },
+   "base": {
+    "choices": [
+     [
+      "tuff_bricks",
+      0.5
+     ],
+     [
+      "oak_log",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "brick_slab",
+      0.667
+     ],
+     [
+      "granite_stairs",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   }
+  },
+  "black_wool": {
+   "n": 5,
+   "corner": {
+    "choices": [
+     [
+      "spruce_log",
+      0.4
+     ],
+     [
+      "smooth_stone",
+      0.2
+     ],
+     [
+      "oak_log",
+      0.2
+     ],
+     [
+      "stone_bricks",
+      0.2
+     ]
+    ],
+    "seen": 5,
+    "differs": 1.0
+   },
+   "frame": {
+    "choices": [
+     [
+      "oak_log",
+      0.333
+     ],
+     [
+      "spruce_planks",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   },
+   "base": {
+    "choices": [
+     [
+      "smooth_stone",
+      0.5
+     ],
+     [
+      "stone_bricks",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.5
+     ],
+     [
+      "smooth_stone_slab",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   }
+  },
+  "deepslate_bricks": {
+   "n": 4,
+   "corner": {
+    "choices": [
+     [
+      "deepslate_bricks",
+      0.5
+     ],
+     [
+      "infested_mossy_stone_bricks",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 0.5
+   },
+   "frame": {
+    "choices": [
+     [
+      "deepslate_bricks",
+      0.5
+     ],
+     [
+      "stripped_dark_oak_wood",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 0.5
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_stairs",
+      0.5
+     ],
+     [
+      "bamboo_stairs",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   }
+  },
+  "white_terracotta": {
+   "n": 4,
+   "corner": {
+    "choices": [
+     [
+      "white_terracotta",
+      0.333
+     ],
+     [
+      "dark_oak_planks",
+      0.333
+     ],
+     [
+      "cracked_stone_bricks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "white_terracotta",
+      0.333
+     ],
+     [
+      "dark_oak_planks",
+      0.333
+     ],
+     [
+      "cracked_stone_bricks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "base": {
+    "choices": [
+     [
+      "cobbled_deepslate",
+      0.5
+     ],
+     [
+      "quartz_block",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "acacia_stairs",
+      0.333
+     ],
+     [
+      "stone_brick_stairs",
+      0.333
+     ],
+     [
+      "dark_oak_stairs",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   }
+  },
+  "jungle_log": {
+   "n": 4,
+   "corner": {
+    "choices": [
+     [
+      "jungle_log",
+      0.75
+     ],
+     [
+      "dark_oak_log",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.25
+   },
+   "frame": {
+    "choices": [
+     [
+      "oak_planks",
+      0.333
+     ],
+     [
+      "jungle_log",
+      0.333
+     ],
+     [
+      "spruce_planks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "base": {
+    "choices": [
+     [
+      "jungle_planks",
+      1.0
+     ]
+    ],
+    "seen": 1,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "oak_stairs",
+      1.0
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   }
+  },
+  "smooth_stone": {
+   "n": 4,
+   "corner": {
+    "choices": [
+     [
+      "smooth_stone",
+      0.667
+     ],
+     [
+      "spruce_planks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.333
+   },
+   "frame": {
+    "choices": [
+     [
+      "smooth_stone",
+      0.5
+     ],
+     [
+      "spruce_planks",
+      0.25
+     ],
+     [
+      "cobblestone",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.5
+   },
+   "base": {
+    "choices": [
+     [
+      "sandstone",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.333
+     ],
+     [
+      "smooth_stone",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "roof": {
+    "choices": [
+     [
+      "smooth_stone_slab",
+      0.5
+     ],
+     [
+      "stone_brick_slab",
+      0.25
+     ],
+     [
+      "spruce_stairs",
+      0.25
+     ]
+    ],
+    "seen": 4,
+    "differs": 1.0
+   }
+  },
+  "obsidian": {
+   "n": 4,
+   "corner": {
+    "choices": [
+     [
+      "obsidian",
+      0.5
+     ],
+     [
+      "sandstone",
+      0.5
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.5
+   },
+   "frame": {
+    "choices": [
+     [
+      "sandstone",
+      0.667
+     ],
+     [
+      "obsidian",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "base": {
+    "choices": [
+     [
+      "obsidian",
+      1.0
+     ]
+    ],
+    "seen": 4,
+    "differs": 0.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "stone_brick_slab",
+      1.0
+     ]
+    ],
+    "seen": 1,
+    "differs": 1.0
+   }
+  },
+  "stripped_spruce_wood": {
+   "n": 3,
+   "corner": {
+    "choices": [
+     [
+      "stripped_spruce_wood",
+      0.5
+     ],
+     [
+      "stone_bricks",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 0.5
+   },
+   "frame": {
+    "choices": [
+     [
+      "stripped_spruce_wood",
+      0.667
+     ],
+     [
+      "calcite",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.333
+   },
+   "roof": {
+    "choices": [
+     [
+      "deepslate_brick_slab",
+      0.5
+     ],
+     [
+      "brick_stairs",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   }
+  },
+  "blue_terracotta": {
+   "n": 3,
+   "corner": {
+    "choices": [
+     [
+      "blue_terracotta",
+      0.333
+     ],
+     [
+      "quartz_pillar",
+      0.333
+     ],
+     [
+      "oak_log",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "quartz_pillar",
+      0.333
+     ],
+     [
+      "blue_terracotta",
+      0.333
+     ],
+     [
+      "oak_log",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "base": {
+    "choices": [
+     [
+      "quartz_pillar",
+      0.5
+     ],
+     [
+      "stone_bricks",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "dark_oak_slab",
+      0.333
+     ],
+     [
+      "quartz_slab",
+      0.333
+     ],
+     [
+      "spruce_stairs",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   }
+  },
+  "black_terracotta": {
+   "n": 3,
+   "corner": {
+    "choices": [
+     [
+      "black_terracotta",
+      0.5
+     ],
+     [
+      "cobblestone",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 0.5
+   },
+   "frame": {
+    "choices": [
+     [
+      "black_terracotta",
+      1.0
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.0
+   },
+   "base": {
+    "choices": [
+     [
+      "black_terracotta",
+      0.333
+     ],
+     [
+      "cobblestone",
+      0.333
+     ],
+     [
+      "stone_bricks",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "roof": {
+    "choices": [
+     [
+      "brick_slab",
+      1.0
+     ]
+    ],
+    "seen": 1,
+    "differs": 1.0
+   }
+  },
+  "cyan_terracotta": {
+   "n": 3,
+   "corner": {
+    "choices": [
+     [
+      "stone_bricks",
+      0.333
+     ],
+     [
+      "dark_oak_planks",
+      0.333
+     ],
+     [
+      "cyan_terracotta",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 0.667
+   },
+   "frame": {
+    "choices": [
+     [
+      "dark_oak_planks",
+      0.5
+     ],
+     [
+      "cyan_terracotta",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 0.5
+   },
+   "base": {
+    "choices": [
+     [
+      "polished_andesite",
+      0.333
+     ],
+     [
+      "quartz_block",
+      0.333
+     ],
+     [
+      "green_wool",
+      0.333
+     ]
+    ],
+    "seen": 3,
+    "differs": 1.0
+   },
+   "roof": {
+    "choices": [
+     [
+      "spruce_slab",
+      0.5
+     ],
+     [
+      "quartz_stairs",
+      0.5
+     ]
+    ],
+    "seen": 2,
+    "differs": 1.0
+   }
+  }
+ }
+}

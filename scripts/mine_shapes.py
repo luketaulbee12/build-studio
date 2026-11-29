@@ -13,7 +13,7 @@ habits in mine_patterns.py. Per real building (same filter as mine_patterns):
            stairs, walls/fences, or nothing
 
 Everything is bucketed by footprint (short side) where size matters. Saves data/learned_shapes.json.
-Run: python scripts/mine_shapes.py [--limit N]
+Run: python scripts/mine_shapes.py [--limit N] [--good]   (--good: data/good_builds.txt only -> learned_shapes_good.json)
 """
 import json
 import sys
@@ -24,7 +24,7 @@ import numpy as np
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mine_patterns import BUILDS, GROUND, base_name, is_building, is_full, roles  # noqa: E402
+from mine_patterns import GROUND, base_name, build_files, is_building, is_full, roles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "learned_shapes.json"
@@ -323,7 +323,8 @@ def share(counter, n=6):
     return [[k, round(v / tot, 3)] for k, v in counter.most_common(n)] if tot else []
 
 
-def mine(limit=None, log=print):
+def mine(limit=None, log=print, good=False):
+    out_path = ROOT / "data" / ("learned_shapes_good.json" if good else "learned_shapes.json")
     roof_by = defaultdict(lambda: {"n": 0, "kind": Counter(), "pitch": defaultdict(list), "overhang": Counter(),
                                    "ridge_long": Counter(), "surface": Counter(), "rise": []})
     win_by = defaultdict(lambda: {"n": 0, "w": Counter(), "h": Counter(), "sill": Counter(), "gap": Counter(),
@@ -336,7 +337,7 @@ def mine(limit=None, log=print):
             "by_wall": defaultdict(lambda: {"n": 0, "cap": Counter(), "battlements": 0}),
             "merlon": Counter(), "gap": Counter()}
     n_b = 0
-    files = sorted(BUILDS.glob("*.npz"))[:limit]
+    files = build_files(good)[:limit]
     for fi, f in enumerate(files):
         if fi % 1000 == 0:
             log(f"  {fi}/{len(files)} files, {n_b} buildings")
@@ -462,12 +463,12 @@ def mine(limit=None, log=print):
                             for k, e in sorted(tops[grp].items(), key=lambda t: -t[1]["n"]) if e["n"] >= 5}
     out["tops"]["merlon_width"] = share(tops["merlon"])
     out["tops"]["gap_width"] = share(tops["gap"])
-    OUT.write_text(json.dumps(out, indent=1, default=str))
-    log(f"{n_b} buildings -> {OUT}")
+    out_path.write_text(json.dumps(out, indent=1, default=str))
+    log(f"{n_b} buildings -> {out_path}")
     return out
 
 
 if __name__ == "__main__":
     lim = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
-    res = mine(lim)
+    res = mine(lim, good="--good" in sys.argv)
     print(json.dumps({k: res[k] for k in ("roof", "doors")}, indent=1, default=str)[:4000])

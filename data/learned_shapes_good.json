@@ -1,0 +1,4743 @@
+{
+ "buildings": 948,
+ "size_buckets": [
+  "tiny (<=5)",
+  "small (6-8)",
+  "medium (9-12)",
+  "large (13+)"
+ ],
+ "roof": {
+  "all": {
+   "n": 948,
+   "kind": [
+    [
+     "hip",
+     0.569
+    ],
+    [
+     "other",
+     0.216
+    ],
+    [
+     "gable",
+     0.154
+    ],
+    [
+     "flat",
+     0.058
+    ],
+    [
+     "shed",
+     0.003
+    ]
+   ],
+   "pitch": {
+    "gable": [
+     1.25,
+     1.75,
+     2.35
+    ],
+    "hip": [
+     1.16,
+     1.65,
+     2.25
+    ],
+    "other": [
+     1.09,
+     1.53,
+     2.0
+    ]
+   },
+   "rise": [
+    8.0,
+    12.0,
+    17.0
+   ],
+   "overhang": [
+    [
+     0,
+     0.65
+    ],
+    [
+     1,
+     0.238
+    ],
+    [
+     2,
+     0.068
+    ],
+    [
+     3,
+     0.03
+    ],
+    [
+     4,
+     0.015
+    ]
+   ],
+   "gable_ridge_along_long_side": 0.714,
+   "surface": [
+    [
+     "stairs",
+     0.461
+    ],
+    [
+     "full",
+     0.34
+    ],
+    [
+     "slab",
+     0.199
+    ]
+   ]
+  },
+  "large (13+)": {
+   "n": 631,
+   "kind": [
+    [
+     "hip",
+     0.612
+    ],
+    [
+     "other",
+     0.211
+    ],
+    [
+     "gable",
+     0.12
+    ],
+    [
+     "flat",
+     0.055
+    ],
+    [
+     "shed",
+     0.002
+    ]
+   ],
+   "pitch": {
+    "gable": [
+     1.16,
+     1.56,
+     2.0
+    ],
+    "hip": [
+     1.08,
+     1.53,
+     2.0
+    ],
+    "other": [
+     1.05,
+     1.43,
+     1.83
+    ]
+   },
+   "rise": [
+    10.0,
+    14.0,
+    19.0
+   ],
+   "overhang": [
+    [
+     0,
+     0.694
+    ],
+    [
+     1,
+     0.203
+    ],
+    [
+     2,
+     0.054
+    ],
+    [
+     3,
+     0.036
+    ],
+    [
+     4,
+     0.013
+    ]
+   ],
+   "gable_ridge_along_long_side": 0.732,
+   "surface": [
+    [
+     "stairs",
+     0.442
+    ],
+    [
+     "full",
+     0.357
+    ],
+    [
+     "slab",
+     0.201
+    ]
+   ]
+  },
+  "medium (9-12)": {
+   "n": 252,
+   "kind": [
+    [
+     "hip",
+     0.496
+    ],
+    [
+     "other",
+     0.234
+    ],
+    [
+     "gable",
+     0.214
+    ],
+    [
+     "flat",
+     0.048
+    ],
+    [
+     "shed",
+     0.008
+    ]
+   ],
+   "pitch": {
+    "gable": [
+     1.3,
+     2.0,
+     2.5
+    ],
+    "hip": [
+     1.38,
+     2.0,
+     3.11
+    ],
+    "other": [
+     1.1,
+     1.56,
+     2.0
+    ]
+   },
+   "rise": [
+    7.0,
+    9.0,
+    13.0
+   ],
+   "overhang": [
+    [
+     0,
+     0.544
+    ],
+    [
+     1,
+     0.321
+    ],
+    [
+     2,
+     0.103
+    ],
+    [
+     4,
+     0.016
+    ],
+    [
+     3,
+     0.016
+    ]
+   ],
+   "gable_ridge_along_long_side": 0.667,
+   "surface": [
+    [
+     "stairs",
+     0.586
+    ],
+    [
+     "full",
+     0.236
+    ],
+    [
+     "slab",
+     0.179
+    ]
+   ]
+  },
+  "tiny (<=5)": {
+   "n": 10,
+   "kind": [
+    [
+     "other",
+     0.4
+    ],
+    [
+     "hip",
+     0.3
+    ],
+    [
+     "gable",
+     0.2
+    ],
+    [
+     "flat",
+     0.1
+    ]
+   ],
+   "pitch": {},
+   "rise": [
+    6.0,
+    6.0,
+    7.0
+   ],
+   "overhang": [
+    [
+     0,
+     0.5
+    ],
+    [
+     1,
+     0.3
+    ],
+    [
+     2,
+     0.2
+    ]
+   ],
+   "gable_ridge_along_long_side": 0.5,
+   "surface": [
+    [
+     "stairs",
+     0.684
+    ],
+    [
+     "full",
+     0.158
+    ],
+    [
+     "slab",
+     0.158
+    ]
+   ]
+  },
+  "small (6-8)": {
+   "n": 55,
+   "kind": [
+    [
+     "hip",
+     0.455
+    ],
+    [
+     "gable",
+     0.255
+    ],
+    [
+     "other",
+     0.164
+    ],
+    [
+     "flat",
+     0.127
+    ]
+   ],
+   "pitch": {
+    "hip": [
+     1.6,
+     2.0,
+     2.86
+    ],
+    "other": [
+     2.57,
+     2.8,
+     2.8
+    ],
+    "gable": [
+     2.0,
+     2.31,
+     2.67
+    ]
+   },
+   "rise": [
+    6.0,
+    7.0,
+    10.0
+   ],
+   "overhang": [
+    [
+     0,
+     0.655
+    ],
+    [
+     1,
+     0.255
+    ],
+    [
+     2,
+     0.036
+    ],
+    [
+     4,
+     0.036
+    ],
+    [
+     3,
+     0.018
+    ]
+   ],
+   "gable_ridge_along_long_side": 0.833,
+   "surface": [
+    [
+     "stairs",
+     0.548
+    ],
+    [
+     "slab",
+     0.245
+    ],
+    [
+     "full",
+     0.207
+    ]
+   ]
+  }
+ },
+ "windows": {
+  "all": {
+   "n": 739,
+   "width": [
+    [
+     1,
+     0.645
+    ],
+    [
+     2,
+     0.236
+    ],
+    [
+     3,
+     0.084
+    ],
+    [
+     4,
+     0.014
+    ],
+    [
+     5,
+     0.011
+    ],
+    [
+     6,
+     0.009
+    ]
+   ],
+   "height": [
+    [
+     2,
+     0.414
+    ],
+    [
+     1,
+     0.34
+    ],
+    [
+     3,
+     0.206
+    ],
+    [
+     4,
+     0.023
+    ],
+    [
+     6,
+     0.011
+    ],
+    [
+     5,
+     0.005
+    ]
+   ],
+   "sill": [
+    [
+     2,
+     0.389
+    ],
+    [
+     5,
+     0.163
+    ],
+    [
+     3,
+     0.163
+    ],
+    [
+     4,
+     0.139
+    ],
+    [
+     1,
+     0.125
+    ],
+    [
+     0,
+     0.02
+    ]
+   ],
+   "gap": [
+    [
+     1,
+     0.431
+    ],
+    [
+     3,
+     0.21
+    ],
+    [
+     10,
+     0.108
+    ],
+    [
+     2,
+     0.072
+    ],
+    [
+     4,
+     0.044
+    ],
+    [
+     5,
+     0.043
+    ],
+    [
+     7,
+     0.039
+    ],
+    [
+     9,
+     0.024
+    ]
+   ],
+   "margin": [
+    [
+     "1",
+     0.352
+    ],
+    [
+     "0",
+     0.222
+    ],
+    [
+     "2",
+     0.151
+    ],
+    [
+     8,
+     0.123
+    ],
+    [
+     "3",
+     0.058
+    ],
+    [
+     "4",
+     0.032
+    ],
+    [
+     "5",
+     0.023
+    ],
+    [
+     "6",
+     0.02
+    ]
+   ],
+   "storey": [
+    [
+     4,
+     0.316
+    ],
+    [
+     3,
+     0.244
+    ],
+    [
+     5,
+     0.224
+    ],
+    [
+     6,
+     0.142
+    ],
+    [
+     7,
+     0.05
+    ],
+    [
+     8,
+     0.024
+    ]
+   ],
+   "glass_frac": [
+    0.05,
+    0.09,
+    0.14
+   ]
+  },
+  "large (13+)": {
+   "n": 505,
+   "width": [
+    [
+     1,
+     0.626
+    ],
+    [
+     2,
+     0.247
+    ],
+    [
+     3,
+     0.091
+    ],
+    [
+     4,
+     0.015
+    ],
+    [
+     5,
+     0.011
+    ],
+    [
+     6,
+     0.01
+    ]
+   ],
+   "height": [
+    [
+     2,
+     0.406
+    ],
+    [
+     1,
+     0.32
+    ],
+    [
+     3,
+     0.23
+    ],
+    [
+     4,
+     0.024
+    ],
+    [
+     6,
+     0.013
+    ],
+    [
+     5,
+     0.006
+    ]
+   ],
+   "sill": [
+    [
+     2,
+     0.378
+    ],
+    [
+     3,
+     0.182
+    ],
+    [
+     5,
+     0.161
+    ],
+    [
+     4,
+     0.145
+    ],
+    [
+     1,
+     0.109
+    ],
+    [
+     0,
+     0.024
+    ]
+   ],
+   "gap": [
+    [
+     1,
+     0.414
+    ],
+    [
+     3,
+     0.211
+    ],
+    [
+     10,
+     0.119
+    ],
+    [
+     2,
+     0.074
+    ],
+    [
+     4,
+     0.045
+    ],
+    [
+     7,
+     0.041
+    ],
+    [
+     5,
+     0.04
+    ],
+    [
+     9,
+     0.026
+    ]
+   ],
+   "margin": [
+    [
+     "1",
+     0.33
+    ],
+    [
+     "0",
+     0.23
+    ],
+    [
+     "2",
+     0.144
+    ],
+    [
+     8,
+     0.144
+    ],
+    [
+     "3",
+     0.057
+    ],
+    [
+     "4",
+     0.031
+    ],
+    [
+     "5",
+     0.023
+    ],
+    [
+     "6",
+     0.02
+    ]
+   ],
+   "storey": [
+    [
+     4,
+     0.311
+    ],
+    [
+     5,
+     0.232
+    ],
+    [
+     3,
+     0.228
+    ],
+    [
+     6,
+     0.148
+    ],
+    [
+     7,
+     0.055
+    ],
+    [
+     8,
+     0.027
+    ]
+   ],
+   "glass_frac": [
+    0.05,
+    0.08,
+    0.14
+   ]
+  },
+  "medium (9-12)": {
+   "n": 191,
+   "width": [
+    [
+     1,
+     0.762
+    ],
+    [
+     2,
+     0.178
+    ],
+    [
+     3,
+     0.039
+    ],
+    [
+     4,
+     0.01
+    ],
+    [
+     5,
+     0.009
+    ],
+    [
+     6,
+     0.003
+    ]
+   ],
+   "height": [
+    [
+     2,
+     0.47
+    ],
+    [
+     1,
+     0.439
+    ],
+    [
+     3,
+     0.069
+    ],
+    [
+     4,
+     0.021
+    ],
+    [
+     6,
+     0.001
+    ],
+    [
+     5,
+     0.001
+    ]
+   ],
+   "sill": [
+    [
+     2,
+     0.436
+    ],
+    [
+     1,
+     0.175
+    ],
+    [
+     5,
+     0.158
+    ],
+    [
+     4,
+     0.126
+    ],
+    [
+     3,
+     0.097
+    ],
+    [
+     0,
+     0.008
+    ]
+   ],
+   "gap": [
+    [
+     1,
+     0.548
+    ],
+    [
+     3,
+     0.212
+    ],
+    [
+     5,
+     0.066
+    ],
+    [
+     2,
+     0.059
+    ],
+    [
+     4,
+     0.031
+    ],
+    [
+     7,
+     0.024
+    ],
+    [
+     6,
+     0.017
+    ],
+    [
+     10,
+     0.017
+    ]
+   ],
+   "margin": [
+    [
+     "1",
+     0.439
+    ],
+    [
+     "0",
+     0.193
+    ],
+    [
+     "2",
+     0.186
+    ],
+    [
+     "3",
+     0.066
+    ],
+    [
+     "4",
+     0.039
+    ],
+    [
+     "8",
+     0.027
+    ],
+    [
+     "5",
+     0.026
+    ],
+    [
+     "6",
+     0.018
+    ]
+   ],
+   "storey": [
+    [
+     4,
+     0.351
+    ],
+    [
+     3,
+     0.341
+    ],
+    [
+     5,
+     0.18
+    ],
+    [
+     6,
+     0.112
+    ],
+    [
+     7,
+     0.015
+    ]
+   ],
+   "glass_frac": [
+    0.05,
+    0.09,
+    0.13
+   ]
+  },
+  "small (6-8)": {
+   "n": 37,
+   "width": [
+    [
+     1,
+     0.729
+    ],
+    [
+     2,
+     0.193
+    ],
+    [
+     3,
+     0.061
+    ],
+    [
+     4,
+     0.011
+    ],
+    [
+     5,
+     0.006
+    ]
+   ],
+   "height": [
+    [
+     1,
+     0.552
+    ],
+    [
+     2,
+     0.392
+    ],
+    [
+     3,
+     0.05
+    ],
+    [
+     4,
+     0.006
+    ]
+   ],
+   "sill": [
+    [
+     2,
+     0.433
+    ],
+    [
+     5,
+     0.268
+    ],
+    [
+     1,
+     0.15
+    ],
+    [
+     3,
+     0.071
+    ],
+    [
+     4,
+     0.071
+    ],
+    [
+     0,
+     0.008
+    ]
+   ],
+   "gap": [
+    [
+     1,
+     0.757
+    ],
+    [
+     3,
+     0.135
+    ],
+    [
+     5,
+     0.081
+    ],
+    [
+     4,
+     0.027
+    ]
+   ],
+   "margin": [
+    [
+     "1",
+     0.552
+    ],
+    [
+     "2",
+     0.16
+    ],
+    [
+     "0",
+     0.146
+    ],
+    [
+     "3",
+     0.059
+    ],
+    [
+     "5",
+     0.031
+    ],
+    [
+     "4",
+     0.028
+    ],
+    [
+     "8",
+     0.01
+    ],
+    [
+     "6",
+     0.007
+    ]
+   ],
+   "storey": [
+    [
+     3,
+     0.625
+    ],
+    [
+     4,
+     0.375
+    ]
+   ],
+   "glass_frac": [
+    0.06,
+    0.09,
+    0.16
+   ]
+  },
+  "tiny (<=5)": {
+   "n": 6,
+   "width": [
+    [
+     1,
+     0.562
+    ],
+    [
+     3,
+     0.25
+    ],
+    [
+     2,
+     0.188
+    ]
+   ],
+   "height": [
+    [
+     1,
+     0.688
+    ],
+    [
+     2,
+     0.281
+    ],
+    [
+     3,
+     0.031
+    ]
+   ],
+   "sill": [
+    [
+     1,
+     0.652
+    ],
+    [
+     2,
+     0.174
+    ],
+    [
+     5,
+     0.087
+    ],
+    [
+     3,
+     0.043
+    ],
+    [
+     4,
+     0.043
+    ]
+   ],
+   "gap": [
+    [
+     1,
+     0.714
+    ],
+    [
+     4,
+     0.286
+    ]
+   ],
+   "margin": [
+    [
+     "1",
+     0.861
+    ],
+    [
+     "3",
+     0.111
+    ],
+    [
+     "8",
+     0.028
+    ]
+   ],
+   "storey": [
+    [
+     4,
+     1.0
+    ]
+   ],
+   "glass_frac": [
+    0.07,
+    0.07,
+    0.15
+   ]
+  }
+ },
+ "doors": {
+  "buildings": 941,
+  "count": [
+   [
+    1,
+    0.482
+   ],
+   [
+    2,
+    0.223
+   ],
+   [
+    4,
+    0.201
+   ],
+   [
+    3,
+    0.094
+   ]
+  ],
+  "width": [
+   [
+    1,
+    0.821
+   ],
+   [
+    2,
+    0.155
+   ],
+   [
+    3,
+    0.023
+   ]
+  ],
+  "on_long_wall": 0.669,
+  "offset_from_centre": [
+   0.08,
+   0.2,
+   0.39
+  ],
+  "level": [
+   [
+    1,
+    0.274
+   ],
+   [
+    2,
+    0.15
+   ],
+   [
+    0,
+    0.081
+   ],
+   [
+    6,
+    0.07
+   ],
+   [
+    5,
+    0.069
+   ],
+   [
+    3,
+    0.064
+   ]
+  ],
+  "lintel": [
+   [
+    "other full block",
+    0.376
+   ],
+   [
+    "stairs",
+    0.298
+   ],
+   [
+    "same as wall",
+    0.18
+   ],
+   [
+    "other",
+    0.068
+   ],
+   [
+    "slab",
+    0.047
+   ],
+   [
+    "trapdoor",
+    0.023
+   ]
+  ]
+ },
+ "mixing": {
+  "oak_log": {
+   "n": 162,
+   "mixed": 0.988,
+   "main_share": [
+    0.39,
+    0.46,
+    0.6
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.506,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.512
+      ],
+      [
+       "band",
+       0.378
+      ],
+      [
+       "patches",
+       0.11
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.451,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.562
+      ],
+      [
+       "band",
+       0.342
+      ],
+      [
+       "patches",
+       0.096
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.389,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.556
+      ],
+      [
+       "band",
+       0.397
+      ],
+      [
+       "patches",
+       0.048
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.327,
+     "share": 0.19,
+     "how": [
+      [
+       "band",
+       0.509
+      ],
+      [
+       "scattered",
+       0.434
+      ],
+      [
+       "patches",
+       0.057
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.16,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.577
+      ],
+      [
+       "band",
+       0.308
+      ],
+      [
+       "patches",
+       0.115
+      ]
+     ]
+    },
+    {
+     "block": "bricks",
+     "seen": 0.13,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.571
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.095
+      ]
+     ]
+    },
+    {
+     "block": "bookshelf",
+     "seen": 0.099,
+     "share": 0.07,
+     "how": [
+      [
+       "scattered",
+       0.625
+      ],
+      [
+       "patches",
+       0.375
+      ]
+     ]
+    },
+    {
+     "block": "jungle_planks",
+     "seen": 0.068,
+     "share": 0.11,
+     "how": [
+      [
+       "band",
+       0.455
+      ],
+      [
+       "scattered",
+       0.455
+      ],
+      [
+       "patches",
+       0.091
+      ]
+     ]
+    }
+   ]
+  },
+  "spruce_log": {
+   "n": 107,
+   "mixed": 0.963,
+   "main_share": [
+    0.36,
+    0.42,
+    0.5
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.626,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.627
+      ],
+      [
+       "band",
+       0.313
+      ],
+      [
+       "patches",
+       0.06
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.523,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.536
+      ],
+      [
+       "band",
+       0.339
+      ],
+      [
+       "patches",
+       0.125
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.495,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.604
+      ],
+      [
+       "band",
+       0.302
+      ],
+      [
+       "patches",
+       0.094
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.355,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       0.605
+      ],
+      [
+       "band",
+       0.263
+      ],
+      [
+       "patches",
+       0.132
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.14,
+     "share": 0.21,
+     "how": [
+      [
+       "band",
+       0.467
+      ],
+      [
+       "scattered",
+       0.333
+      ],
+      [
+       "patches",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "jungle_planks",
+     "seen": 0.084,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "nether_bricks",
+     "seen": 0.084,
+     "share": 0.21,
+     "how": [
+      [
+       "band",
+       0.444
+      ],
+      [
+       "scattered",
+       0.333
+      ],
+      [
+       "patches",
+       0.222
+      ]
+     ]
+    },
+    {
+     "block": "mossy_stone_bricks",
+     "seen": 0.075,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "stone_bricks": {
+   "n": 89,
+   "mixed": 1.0,
+   "main_share": [
+    0.34,
+    0.4,
+    0.48
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.506,
+     "share": 0.16,
+     "how": [
+      [
+       "scattered",
+       0.644
+      ],
+      [
+       "band",
+       0.244
+      ],
+      [
+       "patches",
+       0.111
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.438,
+     "share": 0.19,
+     "how": [
+      [
+       "scattered",
+       0.769
+      ],
+      [
+       "band",
+       0.154
+      ],
+      [
+       "patches",
+       0.077
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.303,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.444
+      ],
+      [
+       "band",
+       0.407
+      ],
+      [
+       "patches",
+       0.148
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.236,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.524
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.143
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.213,
+     "share": 0.21,
+     "how": [
+      [
+       "scattered",
+       0.526
+      ],
+      [
+       "band",
+       0.421
+      ],
+      [
+       "patches",
+       0.053
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.157,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.786
+      ],
+      [
+       "band",
+       0.143
+      ],
+      [
+       "patches",
+       0.071
+      ]
+     ]
+    },
+    {
+     "block": "cracked_stone_bricks",
+     "seen": 0.135,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "mossy_stone_bricks",
+     "seen": 0.135,
+     "share": 0.08,
+     "how": [
+      [
+       "scattered",
+       0.917
+      ],
+      [
+       "band",
+       0.083
+      ]
+     ]
+    }
+   ]
+  },
+  "spruce_planks": {
+   "n": 85,
+   "mixed": 1.0,
+   "main_share": [
+    0.36,
+    0.44,
+    0.53
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.506,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.767
+      ],
+      [
+       "band",
+       0.163
+      ],
+      [
+       "patches",
+       0.07
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.482,
+     "share": 0.13,
+     "how": [
+      [
+       "band",
+       0.488
+      ],
+      [
+       "scattered",
+       0.415
+      ],
+      [
+       "patches",
+       0.098
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.365,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.548
+      ],
+      [
+       "band",
+       0.323
+      ],
+      [
+       "patches",
+       0.129
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.341,
+     "share": 0.23,
+     "how": [
+      [
+       "scattered",
+       0.655
+      ],
+      [
+       "patches",
+       0.172
+      ],
+      [
+       "band",
+       0.172
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.212,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.444
+      ],
+      [
+       "patches",
+       0.056
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.165,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.429
+      ],
+      [
+       "patches",
+       0.071
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "seen": 0.118,
+     "share": 0.2,
+     "how": [
+      [
+       "scattered",
+       0.9
+      ],
+      [
+       "band",
+       0.1
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_planks",
+     "seen": 0.118,
+     "share": 0.19,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "patches",
+       0.3
+      ],
+      [
+       "band",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  "oak_planks": {
+   "n": 82,
+   "mixed": 1.0,
+   "main_share": [
+    0.34,
+    0.42,
+    0.49
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.5,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.732
+      ],
+      [
+       "band",
+       0.171
+      ],
+      [
+       "patches",
+       0.098
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.476,
+     "share": 0.16,
+     "how": [
+      [
+       "scattered",
+       0.462
+      ],
+      [
+       "band",
+       0.308
+      ],
+      [
+       "patches",
+       0.231
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.39,
+     "share": 0.2,
+     "how": [
+      [
+       "scattered",
+       0.812
+      ],
+      [
+       "band",
+       0.125
+      ],
+      [
+       "patches",
+       0.062
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.329,
+     "share": 0.19,
+     "how": [
+      [
+       "scattered",
+       0.63
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.037
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.293,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.625
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.042
+      ]
+     ]
+    },
+    {
+     "block": "quartz_block",
+     "seen": 0.195,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       0.938
+      ],
+      [
+       "band",
+       0.062
+      ]
+     ]
+    },
+    {
+     "block": "quartz_pillar",
+     "seen": 0.159,
+     "share": 0.23,
+     "how": [
+      [
+       "band",
+       0.692
+      ],
+      [
+       "patches",
+       0.154
+      ],
+      [
+       "scattered",
+       0.154
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.146,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.333
+      ]
+     ]
+    }
+   ]
+  },
+  "cobblestone": {
+   "n": 70,
+   "mixed": 1.0,
+   "main_share": [
+    0.35,
+    0.44,
+    0.51
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.643,
+     "share": 0.16,
+     "how": [
+      [
+       "scattered",
+       0.622
+      ],
+      [
+       "band",
+       0.311
+      ],
+      [
+       "patches",
+       0.067
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.5,
+     "share": 0.2,
+     "how": [
+      [
+       "scattered",
+       0.486
+      ],
+      [
+       "band",
+       0.4
+      ],
+      [
+       "patches",
+       0.114
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.4,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       0.464
+      ],
+      [
+       "scattered",
+       0.464
+      ],
+      [
+       "patches",
+       0.071
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.343,
+     "share": 0.16,
+     "how": [
+      [
+       "scattered",
+       0.625
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.042
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.271,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.632
+      ],
+      [
+       "band",
+       0.316
+      ],
+      [
+       "patches",
+       0.053
+      ]
+     ]
+    },
+    {
+     "block": "bricks",
+     "seen": 0.143,
+     "share": 0.12,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.3
+      ],
+      [
+       "patches",
+       0.1
+      ]
+     ]
+    },
+    {
+     "block": "cracked_stone_bricks",
+     "seen": 0.143,
+     "share": 0.06,
+     "how": [
+      [
+       "scattered",
+       0.9
+      ],
+      [
+       "patches",
+       0.1
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.129,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.444
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.222
+      ]
+     ]
+    }
+   ]
+  },
+  "dark_oak_planks": {
+   "n": 37,
+   "mixed": 1.0,
+   "main_share": [
+    0.37,
+    0.47,
+    0.66
+   ],
+   "partners": [
+    {
+     "block": "dark_oak_log",
+     "seen": 0.649,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.958
+      ],
+      [
+       "patches",
+       0.042
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.351,
+     "share": 0.13,
+     "how": [
+      [
+       "band",
+       0.769
+      ],
+      [
+       "scattered",
+       0.231
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.324,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.75
+      ],
+      [
+       "band",
+       0.25
+      ]
+     ]
+    },
+    {
+     "block": "acacia_log",
+     "seen": 0.243,
+     "share": 0.14,
+     "how": [
+      [
+       "scattered",
+       0.889
+      ],
+      [
+       "patches",
+       0.111
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.135,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.8
+      ],
+      [
+       "band",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.135,
+     "share": 0.32,
+     "how": [
+      [
+       "band",
+       0.6
+      ],
+      [
+       "scattered",
+       0.2
+      ],
+      [
+       "patches",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "andesite",
+     "seen": 0.108,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.108,
+     "share": 0.32,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.25
+      ],
+      [
+       "patches",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  "dark_oak_log": {
+   "n": 29,
+   "mixed": 1.0,
+   "main_share": [
+    0.33,
+    0.41,
+    0.56
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.379,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.727
+      ],
+      [
+       "band",
+       0.182
+      ],
+      [
+       "patches",
+       0.091
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.345,
+     "share": 0.2,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.345,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.7
+      ],
+      [
+       "band",
+       0.2
+      ],
+      [
+       "patches",
+       0.1
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.241,
+     "share": 0.14,
+     "how": [
+      [
+       "scattered",
+       0.714
+      ],
+      [
+       "band",
+       0.286
+      ]
+     ]
+    },
+    {
+     "block": "bricks",
+     "seen": 0.172,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_planks",
+     "seen": 0.172,
+     "share": 0.22,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "birch_planks",
+     "seen": 0.172,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "nether_bricks",
+     "seen": 0.138,
+     "share": 0.05,
+     "how": [
+      [
+       "scattered",
+       0.75
+      ],
+      [
+       "band",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  "bricks": {
+   "n": 28,
+   "mixed": 1.0,
+   "main_share": [
+    0.28,
+    0.41,
+    0.47
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.536,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.467
+      ],
+      [
+       "patches",
+       0.333
+      ],
+      [
+       "band",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.321,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       0.556
+      ],
+      [
+       "scattered",
+       0.222
+      ],
+      [
+       "patches",
+       0.222
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.286,
+     "share": 0.1,
+     "how": [
+      [
+       "band",
+       0.625
+      ],
+      [
+       "scattered",
+       0.375
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.25,
+     "share": 0.33,
+     "how": [
+      [
+       "scattered",
+       0.571
+      ],
+      [
+       "band",
+       0.429
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.179,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "patches",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "smooth_stone",
+     "seen": 0.179,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "patches",
+       0.2
+      ],
+      [
+       "band",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.179,
+     "share": 0.16,
+     "how": [
+      [
+       "band",
+       0.6
+      ],
+      [
+       "scattered",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.143,
+     "share": 0.27,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "white_wool": {
+   "n": 21,
+   "mixed": 1.0,
+   "main_share": [
+    0.35,
+    0.44,
+    0.47
+   ],
+   "partners": [
+    {
+     "block": "oak_planks",
+     "seen": 0.524,
+     "share": 0.11,
+     "how": [
+      [
+       "band",
+       0.636
+      ],
+      [
+       "patches",
+       0.182
+      ],
+      [
+       "scattered",
+       0.182
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.524,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       0.636
+      ],
+      [
+       "scattered",
+       0.364
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.476,
+     "share": 0.2,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.3
+      ],
+      [
+       "patches",
+       0.1
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.429,
+     "share": 0.22,
+     "how": [
+      [
+       "band",
+       0.778
+      ],
+      [
+       "scattered",
+       0.222
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.333,
+     "share": 0.29,
+     "how": [
+      [
+       "scattered",
+       0.571
+      ],
+      [
+       "band",
+       0.429
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.238,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       0.8
+      ],
+      [
+       "scattered",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "smooth_stone",
+     "seen": 0.143,
+     "share": 0.06,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "green_wool",
+     "seen": 0.095,
+     "share": 0.07,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "birch_planks": {
+   "n": 15,
+   "mixed": 1.0,
+   "main_share": [
+    0.43,
+    0.48,
+    0.5
+   ],
+   "partners": [
+    {
+     "block": "spruce_log",
+     "seen": 0.4,
+     "share": 0.33,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.167
+      ],
+      [
+       "patches",
+       0.167
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.4,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.833
+      ],
+      [
+       "band",
+       0.167
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_planks",
+     "seen": 0.333,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.333,
+     "share": 0.12,
+     "how": [
+      [
+       "scattered",
+       0.4
+      ],
+      [
+       "patches",
+       0.4
+      ],
+      [
+       "band",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "stripped_spruce_log",
+     "seen": 0.133,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "patches",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.133,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.133,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "chiseled_stone_bricks",
+     "seen": 0.133,
+     "share": 0.08,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "sandstone": {
+   "n": 14,
+   "mixed": 0.929,
+   "main_share": [
+    0.51,
+    0.56,
+    0.65
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.357,
+     "share": 0.09,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.286,
+     "share": 0.24,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.25
+      ],
+      [
+       "patches",
+       0.25
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.214,
+     "share": 0.18,
+     "how": [
+      [
+       "patches",
+       0.667
+      ],
+      [
+       "scattered",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "chiseled_sandstone",
+     "seen": 0.214,
+     "share": 0.25,
+     "how": [
+      [
+       "band",
+       0.667
+      ],
+      [
+       "scattered",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "quartz_block",
+     "seen": 0.143,
+     "share": 0.23,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "birch_planks",
+     "seen": 0.143,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.143,
+     "share": 0.24,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "smooth_sandstone",
+     "seen": 0.143,
+     "share": 0.21,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "nether_bricks": {
+   "n": 13,
+   "mixed": 1.0,
+   "main_share": [
+    0.36,
+    0.38,
+    0.42
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.615,
+     "share": 0.25,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_log",
+     "seen": 0.462,
+     "share": 0.28,
+     "how": [
+      [
+       "band",
+       0.667
+      ],
+      [
+       "scattered",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.462,
+     "share": 0.24,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.385,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.2
+      ],
+      [
+       "patches",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "jungle_planks",
+     "seen": 0.308,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.75
+      ],
+      [
+       "patches",
+       0.25
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.231,
+     "share": 0.07,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.154,
+     "share": 0.11,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "stripped_spruce_log": {
+   "n": 12,
+   "mixed": 1.0,
+   "main_share": [
+    0.48,
+    0.57,
+    0.65
+   ],
+   "partners": [
+    {
+     "block": "spruce_planks",
+     "seen": 0.75,
+     "share": 0.13,
+     "how": [
+      [
+       "band",
+       0.556
+      ],
+      [
+       "scattered",
+       0.333
+      ],
+      [
+       "patches",
+       0.111
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.167,
+     "share": 0.23,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "andesite",
+     "seen": 0.167,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.167,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "tuff",
+     "seen": 0.167,
+     "share": 0.19,
+     "how": [
+      [
+       "patches",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "deepslate_bricks",
+     "seen": 0.167,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "stripped_oak_log",
+     "seen": 0.167,
+     "share": 0.25,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "bone_block": {
+   "n": 12,
+   "mixed": 0.833,
+   "main_share": [
+    0.53,
+    0.57,
+    0.75
+   ],
+   "partners": [
+    {
+     "block": "dark_oak_log",
+     "seen": 0.833,
+     "share": 0.23,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.167,
+     "share": 0.13,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "polished_andesite",
+     "seen": 0.167,
+     "share": 0.21,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_planks",
+     "seen": 0.167,
+     "share": 0.16,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "jungle_planks": {
+   "n": 11,
+   "mixed": 1.0,
+   "main_share": [
+    0.32,
+    0.41,
+    0.45
+   ],
+   "partners": [
+    {
+     "block": "spruce_planks",
+     "seen": 0.636,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       0.571
+      ],
+      [
+       "band",
+       0.429
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.455,
+     "share": 0.21,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "band",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.455,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.6
+      ],
+      [
+       "patches",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.455,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       0.8
+      ],
+      [
+       "band",
+       0.2
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.364,
+     "share": 0.15,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.273,
+     "share": 0.17,
+     "how": [
+      [
+       "band",
+       0.667
+      ],
+      [
+       "patches",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.273,
+     "share": 0.04,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "dark_oak_planks",
+     "seen": 0.182,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "quartz_block": {
+   "n": 9,
+   "mixed": 1.0,
+   "main_share": [
+    0.36,
+    0.49,
+    0.62
+   ],
+   "partners": [
+    {
+     "block": "smooth_stone",
+     "seen": 0.444,
+     "share": 0.07,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "bookshelf",
+     "seen": 0.333,
+     "share": 0.06,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "patches",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "blue_wool",
+     "seen": 0.333,
+     "share": 0.25,
+     "how": [
+      [
+       "scattered",
+       0.333
+      ],
+      [
+       "band",
+       0.333
+      ],
+      [
+       "patches",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "iron_block",
+     "seen": 0.333,
+     "share": 0.06,
+     "how": [
+      [
+       "band",
+       0.667
+      ],
+      [
+       "scattered",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "gray_terracotta",
+     "seen": 0.222,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "patches",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "yellow_wool",
+     "seen": 0.222,
+     "share": 0.05,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "quartz_pillar": {
+   "n": 8,
+   "mixed": 1.0,
+   "main_share": [
+    0.38,
+    0.44,
+    0.54
+   ],
+   "partners": [
+    {
+     "block": "quartz_block",
+     "seen": 0.5,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "patches",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.375,
+     "share": 0.12,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.375,
+     "share": 0.4,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "bricks",
+     "seen": 0.25,
+     "share": 0.14,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "patches",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "birch_planks",
+     "seen": 0.25,
+     "share": 0.14,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "andesite",
+     "seen": 0.25,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "yellow_terracotta": {
+   "n": 8,
+   "mixed": 1.0,
+   "main_share": [
+    0.5,
+    0.52,
+    0.59
+   ],
+   "partners": [
+    {
+     "block": "lime_terracotta",
+     "seen": 0.5,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.375,
+     "share": 0.29,
+     "how": [
+      [
+       "scattered",
+       0.667
+      ],
+      [
+       "band",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "oak_planks",
+     "seen": 0.375,
+     "share": 0.07,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "quartz_block",
+     "seen": 0.25,
+     "share": 0.04,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "acacia_log",
+     "seen": 0.25,
+     "share": 0.42,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "brown_terracotta": {
+   "n": 8,
+   "mixed": 1.0,
+   "main_share": [
+    0.4,
+    0.41,
+    0.43
+   ],
+   "partners": [
+    {
+     "block": "cobblestone",
+     "seen": 0.875,
+     "share": 0.14,
+     "how": [
+      [
+       "band",
+       0.714
+      ],
+      [
+       "patches",
+       0.143
+      ],
+      [
+       "scattered",
+       0.143
+      ]
+     ]
+    },
+    {
+     "block": "white_terracotta",
+     "seen": 0.625,
+     "share": 0.16,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.5,
+     "share": 0.29,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "emerald_block",
+     "seen": 0.25,
+     "share": 0.04,
+     "how": [
+      [
+       "patches",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.25,
+     "share": 0.12,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "acacia_log": {
+   "n": 7,
+   "mixed": 1.0,
+   "main_share": [
+    0.4,
+    0.5,
+    0.53
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.714,
+     "share": 0.18,
+     "how": [
+      [
+       "band",
+       0.6
+      ],
+      [
+       "scattered",
+       0.4
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.571,
+     "share": 0.19,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.429,
+     "share": 0.25,
+     "how": [
+      [
+       "band",
+       0.667
+      ],
+      [
+       "scattered",
+       0.333
+      ]
+     ]
+    },
+    {
+     "block": "cracked_stone_bricks",
+     "seen": 0.429,
+     "share": 0.06,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "note_block",
+     "seen": 0.286,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "mossy_stone_bricks",
+     "seen": 0.286,
+     "share": 0.08,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "andesite": {
+   "n": 5,
+   "mixed": 1.0,
+   "main_share": [
+    0.41,
+    0.41,
+    0.42
+   ],
+   "partners": [
+    {
+     "block": "stone_bricks",
+     "seen": 0.4,
+     "share": 0.27,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "stripped_spruce_log",
+     "seen": 0.4,
+     "share": 0.21,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "smooth_sandstone",
+     "seen": 0.4,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "spruce_planks",
+     "seen": 0.4,
+     "share": 0.13,
+     "how": [
+      [
+       "scattered",
+       0.5
+      ],
+      [
+       "band",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "smooth_sandstone": {
+   "n": 5,
+   "mixed": 0.8,
+   "main_share": [
+    0.42,
+    0.57,
+    0.61
+   ],
+   "partners": [
+    {
+     "block": "sandstone",
+     "seen": 0.8,
+     "share": 0.18,
+     "how": [
+      [
+       "scattered",
+       0.75
+      ],
+      [
+       "band",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  "black_wool": {
+   "n": 5,
+   "mixed": 1.0,
+   "main_share": [
+    0.28,
+    0.35,
+    0.35
+   ],
+   "partners": [
+    {
+     "block": "spruce_planks",
+     "seen": 0.8,
+     "share": 0.1,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "spruce_log",
+     "seen": 0.6,
+     "share": 0.17,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "smooth_stone",
+     "seen": 0.4,
+     "share": 0.18,
+     "how": [
+      [
+       "patches",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "iron_block",
+     "seen": 0.4,
+     "share": 0.11,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "white_wool",
+     "seen": 0.4,
+     "share": 0.09,
+     "how": [
+      [
+       "scattered",
+       1.0
+      ]
+     ]
+    },
+    {
+     "block": "stone_bricks",
+     "seen": 0.4,
+     "share": 0.33,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "patches",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "oak_log",
+     "seen": 0.4,
+     "share": 0.14,
+     "how": [
+      [
+       "band",
+       0.5
+      ],
+      [
+       "scattered",
+       0.5
+      ]
+     ]
+    },
+    {
+     "block": "cobblestone",
+     "seen": 0.4,
+     "share": 0.12,
+     "how": [
+      [
+       "band",
+       1.0
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "tops": {
+  "by_roof": {
+   "hip": {
+    "n": 539,
+    "cap": [
+     [
+      "stairs",
+      0.486
+     ],
+     [
+      "other full block",
+      0.161
+     ],
+     [
+      "mixed",
+      0.154
+     ],
+     [
+      "slab",
+      0.108
+     ],
+     [
+      "same as wall",
+      0.046
+     ],
+     [
+      "other",
+      0.043
+     ]
+    ],
+    "battlements": 0.058
+   },
+   "other": {
+    "n": 205,
+    "cap": [
+     [
+      "stairs",
+      0.585
+     ],
+     [
+      "mixed",
+      0.137
+     ],
+     [
+      "other full block",
+      0.112
+     ],
+     [
+      "slab",
+      0.073
+     ],
+     [
+      "other",
+      0.059
+     ],
+     [
+      "same as wall",
+      0.029
+     ]
+    ],
+    "battlements": 0.044
+   },
+   "gable": {
+    "n": 146,
+    "cap": [
+     [
+      "stairs",
+      0.733
+     ],
+     [
+      "mixed",
+      0.089
+     ],
+     [
+      "other",
+      0.062
+     ],
+     [
+      "slab",
+      0.048
+     ],
+     [
+      "other full block",
+      0.048
+     ],
+     [
+      "same as wall",
+      0.021
+     ]
+    ],
+    "battlements": 0.014
+   },
+   "flat": {
+    "n": 55,
+    "cap": [
+     [
+      "slab",
+      0.4
+     ],
+     [
+      "other full block",
+      0.273
+     ],
+     [
+      "mixed",
+      0.109
+     ],
+     [
+      "same as wall",
+      0.109
+     ],
+     [
+      "other",
+      0.091
+     ],
+     [
+      "wall/fence",
+      0.018
+     ]
+    ],
+    "battlements": 0.036
+   }
+  },
+  "by_wall": {
+   "oak_log": {
+    "n": 162,
+    "cap": [
+     [
+      "stairs",
+      0.623
+     ],
+     [
+      "slab",
+      0.111
+     ],
+     [
+      "other full block",
+      0.105
+     ],
+     [
+      "mixed",
+      0.093
+     ],
+     [
+      "other",
+      0.062
+     ],
+     [
+      "same as wall",
+      0.006
+     ]
+    ],
+    "battlements": 0.019
+   },
+   "spruce_log": {
+    "n": 107,
+    "cap": [
+     [
+      "stairs",
+      0.607
+     ],
+     [
+      "other full block",
+      0.187
+     ],
+     [
+      "mixed",
+      0.121
+     ],
+     [
+      "slab",
+      0.047
+     ],
+     [
+      "other",
+      0.028
+     ],
+     [
+      "same as wall",
+      0.009
+     ]
+    ],
+    "battlements": 0.037
+   },
+   "stone_bricks": {
+    "n": 89,
+    "cap": [
+     [
+      "stairs",
+      0.562
+     ],
+     [
+      "slab",
+      0.157
+     ],
+     [
+      "mixed",
+      0.112
+     ],
+     [
+      "other",
+      0.101
+     ],
+     [
+      "other full block",
+      0.067
+     ]
+    ],
+    "battlements": 0.067
+   },
+   "spruce_planks": {
+    "n": 86,
+    "cap": [
+     [
+      "stairs",
+      0.523
+     ],
+     [
+      "mixed",
+      0.198
+     ],
+     [
+      "slab",
+      0.105
+     ],
+     [
+      "other full block",
+      0.07
+     ],
+     [
+      "same as wall",
+      0.058
+     ],
+     [
+      "other",
+      0.047
+     ]
+    ],
+    "battlements": 0.023
+   },
+   "oak_planks": {
+    "n": 82,
+    "cap": [
+     [
+      "stairs",
+      0.476
+     ],
+     [
+      "mixed",
+      0.207
+     ],
+     [
+      "other full block",
+      0.134
+     ],
+     [
+      "same as wall",
+      0.11
+     ],
+     [
+      "slab",
+      0.037
+     ],
+     [
+      "other",
+      0.037
+     ]
+    ],
+    "battlements": 0.049
+   },
+   "cobblestone": {
+    "n": 71,
+    "cap": [
+     [
+      "stairs",
+      0.592
+     ],
+     [
+      "mixed",
+      0.197
+     ],
+     [
+      "other full block",
+      0.113
+     ],
+     [
+      "slab",
+      0.056
+     ],
+     [
+      "other",
+      0.028
+     ],
+     [
+      "same as wall",
+      0.014
+     ]
+    ],
+    "battlements": 0.099
+   },
+   "dark_oak_planks": {
+    "n": 37,
+    "cap": [
+     [
+      "stairs",
+      0.784
+     ],
+     [
+      "slab",
+      0.108
+     ],
+     [
+      "other full block",
+      0.081
+     ],
+     [
+      "mixed",
+      0.027
+     ]
+    ],
+    "battlements": 0.027
+   },
+   "dark_oak_log": {
+    "n": 29,
+    "cap": [
+     [
+      "stairs",
+      0.414
+     ],
+     [
+      "other full block",
+      0.241
+     ],
+     [
+      "slab",
+      0.207
+     ],
+     [
+      "mixed",
+      0.138
+     ]
+    ],
+    "battlements": 0.069
+   },
+   "bricks": {
+    "n": 28,
+    "cap": [
+     [
+      "stairs",
+      0.5
+     ],
+     [
+      "other full block",
+      0.286
+     ],
+     [
+      "mixed",
+      0.107
+     ],
+     [
+      "same as wall",
+      0.071
+     ],
+     [
+      "other",
+      0.036
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "white_wool": {
+    "n": 21,
+    "cap": [
+     [
+      "stairs",
+      0.429
+     ],
+     [
+      "other full block",
+      0.333
+     ],
+     [
+      "slab",
+      0.143
+     ],
+     [
+      "same as wall",
+      0.048
+     ],
+     [
+      "mixed",
+      0.048
+     ]
+    ],
+    "battlements": 0.095
+   },
+   "birch_planks": {
+    "n": 15,
+    "cap": [
+     [
+      "stairs",
+      0.333
+     ],
+     [
+      "mixed",
+      0.267
+     ],
+     [
+      "other full block",
+      0.133
+     ],
+     [
+      "other",
+      0.133
+     ],
+     [
+      "slab",
+      0.067
+     ],
+     [
+      "wall/fence",
+      0.067
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "sandstone": {
+    "n": 14,
+    "cap": [
+     [
+      "stairs",
+      0.5
+     ],
+     [
+      "slab",
+      0.214
+     ],
+     [
+      "mixed",
+      0.214
+     ],
+     [
+      "other",
+      0.071
+     ]
+    ],
+    "battlements": 0.071
+   },
+   "nether_bricks": {
+    "n": 13,
+    "cap": [
+     [
+      "stairs",
+      0.923
+     ],
+     [
+      "mixed",
+      0.077
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "stripped_spruce_log": {
+    "n": 12,
+    "cap": [
+     [
+      "stairs",
+      0.417
+     ],
+     [
+      "other full block",
+      0.25
+     ],
+     [
+      "other",
+      0.167
+     ],
+     [
+      "mixed",
+      0.167
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "jungle_planks": {
+    "n": 12,
+    "cap": [
+     [
+      "stairs",
+      0.583
+     ],
+     [
+      "other full block",
+      0.333
+     ],
+     [
+      "wall/fence",
+      0.083
+     ]
+    ],
+    "battlements": 0.083
+   },
+   "bone_block": {
+    "n": 12,
+    "cap": [
+     [
+      "slab",
+      0.75
+     ],
+     [
+      "other full block",
+      0.083
+     ],
+     [
+      "same as wall",
+      0.083
+     ],
+     [
+      "wall/fence",
+      0.083
+     ]
+    ],
+    "battlements": 0.25
+   },
+   "quartz_block": {
+    "n": 10,
+    "cap": [
+     [
+      "mixed",
+      0.3
+     ],
+     [
+      "other full block",
+      0.3
+     ],
+     [
+      "slab",
+      0.2
+     ],
+     [
+      "other",
+      0.1
+     ],
+     [
+      "same as wall",
+      0.1
+     ]
+    ],
+    "battlements": 0.1
+   },
+   "quartz_pillar": {
+    "n": 8,
+    "cap": [
+     [
+      "slab",
+      0.375
+     ],
+     [
+      "stairs",
+      0.375
+     ],
+     [
+      "other full block",
+      0.125
+     ],
+     [
+      "mixed",
+      0.125
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "yellow_terracotta": {
+    "n": 8,
+    "cap": [
+     [
+      "other full block",
+      0.375
+     ],
+     [
+      "stairs",
+      0.375
+     ],
+     [
+      "slab",
+      0.25
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "brown_terracotta": {
+    "n": 8,
+    "cap": [
+     [
+      "same as wall",
+      0.875
+     ],
+     [
+      "other full block",
+      0.125
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "acacia_log": {
+    "n": 7,
+    "cap": [
+     [
+      "slab",
+      0.571
+     ],
+     [
+      "stairs",
+      0.429
+     ]
+    ],
+    "battlements": 0.143
+   },
+   "andesite": {
+    "n": 5,
+    "cap": [
+     [
+      "stairs",
+      0.4
+     ],
+     [
+      "other",
+      0.2
+     ],
+     [
+      "mixed",
+      0.2
+     ],
+     [
+      "same as wall",
+      0.2
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "smooth_sandstone": {
+    "n": 5,
+    "cap": [
+     [
+      "other full block",
+      0.6
+     ],
+     [
+      "stairs",
+      0.4
+     ]
+    ],
+    "battlements": 0.0
+   },
+   "black_wool": {
+    "n": 5,
+    "cap": [
+     [
+      "same as wall",
+      0.6
+     ],
+     [
+      "mixed",
+      0.4
+     ]
+    ],
+    "battlements": 0.2
+   }
+  },
+  "merlon_width": [
+   [
+    1.0,
+    0.705
+   ],
+   [
+    3.0,
+    0.136
+   ],
+   [
+    2.0,
+    0.114
+   ],
+   [
+    5.0,
+    0.023
+   ],
+   [
+    4.0,
+    0.023
+   ]
+  ],
+  "gap_width": [
+   [
+    1.0,
+    0.432
+   ],
+   [
+    2.0,
+    0.318
+   ],
+   [
+    3.0,
+    0.114
+   ],
+   [
+    2.5,
+    0.068
+   ],
+   [
+    4.0,
+    0.045
+   ],
+   [
+    5.0,
+    0.023
+   ]
+  ]
+ }
+}

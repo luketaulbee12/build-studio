@@ -8,7 +8,8 @@ For every real building (has a door or windows, sensible size) each block gets a
   roof   - stairs/slabs with outside air above them
 Then, per building, the main wall block and what was used for each role. Aggregated over all buildings:
   P(role block | wall block), and how often builders use a *different* block for a role at all.
-Saves data/learned_roles.json. Run: python scripts/mine_patterns.py
+Saves data/learned_roles.json. Run: python scripts/mine_patterns.py [--good]
+(--good: only the detailed builds in data/good_builds.txt -> data/learned_roles_good.json)
 """
 import json
 import sys
@@ -105,11 +106,23 @@ def norm(n):
     return n
 
 
-def mine(log=print):
+def build_files(good=False):
+    """Corpus builds; good=True keeps only data/good_builds.txt (quality.py's detailed builds)."""
+    files = sorted(BUILDS.glob("*.npz"))
+    if good:
+        keep = set((ROOT / "data" / "good_builds.txt").read_text().split())
+        files = [f for f in files if f.stem in keep]
+    return files
+
+
+def mine(log=print, good=False):
+    global OUT
+    if good:
+        OUT = ROOT / "data" / "learned_roles_good.json"
     per_wall = defaultdict(lambda: {"n": 0, "corner": Counter(), "frame": Counter(), "base": Counter(),
                                     "roof": Counter(), "differs": Counter()})
     n_buildings = 0
-    for f in sorted(BUILDS.glob("*.npz")):
+    for f in build_files(good):
         d = np.load(f)
         blocks, palette = d["blocks"], [str(s) for s in d["palette"]]
         names = [base_name(s) for s in palette]
@@ -157,7 +170,7 @@ def mine(log=print):
 
 
 if __name__ == "__main__":
-    res = mine()
+    res = mine(good="--good" in sys.argv)
     for w, e in list(res["walls"].items())[:12]:
         line = f"{w:26s} n={e['n']:4d}"
         for role in ("corner", "base", "frame", "roof"):

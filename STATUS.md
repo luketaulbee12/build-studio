@@ -83,6 +83,14 @@ from 4 angles with the game's own block models/textures (Python port of the stud
 OpenGL; runs on the Mac's GPU, ~15 min for the set) -> `corpus/renders/` (18,932 pictures, 1.1 GB, not in
 git) + `manifest.jsonl` with each camera, so a pipeline result can be scored block by block against the true
 build. Sources: grabcraft 2,716, CraftAssist 1,596, Hack337 255, vanilla 162, team109 4.
+Quality filter: `scripts/quality.py` scores every rendered building (shaped-block share, block variety, wall
+texture, surface relief, size; percentile-weighted 0..1). Plain boxes (mostly CraftAssist) score lowest.
+Cutoff 0.65, picked by eye from the contact sheets, keeps 950 builds -> `data/good_builds.txt`.
+`mine_patterns.py --good` / `mine_shapes.py --good` learn from those only -> `data/learned_*_good.json`.
+Good builds vs all: roofs pitched (flat 6% vs 27%), stair roofs 46% vs 30%, overhang >= 1 in 35% vs 27%,
+log corners + cobblestone base on log walls, lintels are stairs 30% vs 16%, flat roofs capped with slabs.
+(Part of this is circular: the score rewards stairs/slabs.) Plain Planet Minecraft scraping is blocked by
+Cloudflare; hand-downloaded builds would need zip support in corpus.py.
 Known gaps: a few non-buildings still pass the filter (ships, portals); a faint band shows where the grass
 plane meets the sky; one biome tint for all grass/leaves; no shadows or ambient occlusion.
 
