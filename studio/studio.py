@@ -1,36 +1,53 @@
 """
-Build Studio: a local web app to look at a plot of terrain and a design on it in 3D before building.
+Build Studio: look at builds before you build them, then send them to the game.
+
+The workflow it serves: a build is written as code (scripts/builds/*.py, by Claude) and saved as a schematic ->
+here you check it in 3D (layer by layer, with or without its terrain) and see what materials it takes -> "Send to
+game" copies it into the mod's import folder -> in game, /ghost import <file> and the auto-builder builds it.
 
 Run:   python studio.py            then open http://localhost:8765
-Data:  - terrain exports from the mod (/design export) in <game dir>/freecam_ghosts/exports/*.json.gz
-       - blueprints from the mod in <game dir>/freecam_ghosts/<world>/<dimension>/*.nbt
-       - block models/textures extracted once from your own Minecraft client jar (not stored in the repo)
+Active schematics: the files you add (copied to studio/data/uploads/, removed again with the x).
+       Formats: Sponge .schem (v2/v3), Litematica .litematic, vanilla structure .nbt, mod blueprint .nbt.
+Block models/textures are extracted once from your own Minecraft client jar (not stored in the repo).
 Standard library only.
 """
+import base64
 import gzip
-import io
 import json
 import os
+import shutil
 import struct
 import sys
 import urllib.parse
 import zipfile
+from array import array
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 WEB = HERE / "web"
 DATA = HERE / "data"
 ASSETS = DATA / "mc"  # extracted vanilla assets (gitignored)
+UPLOADS = DATA / "uploads"
+OUT = ROOT / "out"
 CONFIG = HERE / "config.json"
+FORMATS = (".schem", ".litematic", ".nbt", ".schematic")
+
+
+def _default_game_dir():
+    """The vanilla launcher's game folder on this OS."""
+    if sys.platform == "win32":
+        return os.path.expandvars(r"%APPDATA%\.minecraft")
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Library/Application Support/minecraft")
+    return os.path.expanduser("~/.minecraft")
+
 
 DEFAULT_CONFIG = {
     "port": 8765,
-    "clientJar": os.path.expandvars(r"%APPDATA%\.minecraft\versions\1.21.1\1.21.1.jar"),
-    "gameDirs": [
-        os.path.expandvars(r"%APPDATA%\.minecraft"),
-    ],
-    "worlds": [],  # extra world folders (e.g. your server's world) for reading region files
+    "clientJar": os.path.join(_default_game_dir(), "versions", "1.21.1", "1.21.1.jar"),
+    "gameDirs": [_default_game_dir()],  # add your CurseForge/Prism instance folders here
 }
 
 
@@ -129,195 +146,215 @@ def state_string(compound):
     return name
 
 
-def read_blueprint(path):
-    root = read_nbt(Path(path).read_bytes())
+# ---------------------------------------------------------------------------------------- schematics
+# Every reader returns (palette, xs, ys, zs, ids, origin): air left out, coordinates shifted to start at 0, and
+# origin = where that 0 was in the file's own frame (so a build's _building and _terrain parts line up again).
+
+def _varints(data, n):
+    out, i, v, s = array("i"), 0, 0, 0
+    for b in data:
+        v |= (b & 0x7F) << s
+        if b & 0x80:
+            s += 7
+            continue
+        out.append(v)
+        v = s = 0
+        i += 1
+        if i == n:
+            break
+    return out
+
+
+def _is_air(state):
+    return state.split("[")[0] in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void")
+
+
+def _pack(palette, cells):
+    """cells: iterable of (x, y, z, palette index). Drops air, shifts to start at 0, compacts the palette."""
+    used, xs, ys, zs, ids = {}, array("i"), array("i"), array("i"), array("i")
+    pal = []
+    for x, y, z, i in cells:
+        st = palette[i]
+        if _is_air(st):
+            continue
+        j = used.get(i)
+        if j is None:
+            j = used[i] = len(pal)
+            pal.append(st)
+        xs.append(x); ys.append(y); zs.append(z); ids.append(j)
+    origin = [0, 0, 0]
+    if xs:
+        origin = [min(xs), min(ys), min(zs)]
+        mx, my, mz = origin
+        xs = array("i", (v - mx for v in xs)); ys = array("i", (v - my for v in ys)); zs = array("i", (v - mz for v in zs))
+    return pal, xs, ys, zs, ids, origin
+
+
+def read_sponge(root):
+    root = root.get("Schematic", root)
+    blocks = root.get("Blocks", root)  # v3 keeps palette + data under Blocks
+    pal_map = blocks.get("Palette") or root.get("Palette")
+    data = blocks["Data"] if "Data" in blocks else root.get("BlockData")
+    w, h, l = int(root["Width"]), int(root["Height"]), int(root["Length"])
+    palette = ["minecraft:air"] * (max(pal_map.values()) + 1)
+    for k, v in pal_map.items():
+        palette[v] = k
+    raw = bytes(b & 0xFF for b in data) if isinstance(data, list) else bytes(data)
+    idx = _varints(raw, w * h * l)
+
+    def cells():
+        for i, p in enumerate(idx):
+            yield i % w, i // (w * l), (i // w) % l, p   # index = (y * l + z) * w + x
+    return _pack(palette, cells())
+
+
+def read_litematic(root):
+    """Litematica: one or more regions, block states as tightly packed longs (bits per entry from palette size)."""
+    all_cells, palette, offset = [], [], {}
+    for reg in root.get("Regions", {}).values():
+        pos, size = reg["Position"], reg["Size"]
+        sx, sy, sz = int(size["x"]), int(size["y"]), int(size["z"])
+        ox = int(pos["x"]) + min(0, sx + 1); oy = int(pos["y"]) + min(0, sy + 1); oz = int(pos["z"]) + min(0, sz + 1)
+        sx, sy, sz = abs(sx), abs(sy), abs(sz)
+        pal = [state_string(p) for p in reg["BlockStatePalette"]]
+        base = len(palette)
+        palette += pal
+        bits = max(2, (len(pal) - 1).bit_length())
+        mask = (1 << bits) - 1
+        longs = [v & 0xFFFFFFFFFFFFFFFF for v in reg["BlockStates"]]
+        for i in range(sx * sy * sz):
+            b = i * bits
+            li, off = b >> 6, b & 63
+            v = longs[li] >> off
+            if off + bits > 64:
+                v |= longs[li + 1] << (64 - off)
+            p = v & mask
+            if p:
+                x = i % sx; z = (i // sx) % sz; y = i // (sx * sz)   # index = (y * sz + z) * sx + x
+                all_cells.append((ox + x, oy + y, oz + z, base + p))
+    return _pack(palette, all_cells)
+
+
+def read_structure_or_blueprint(root):
+    if "blocks" in root and isinstance(root["blocks"], list) and root["blocks"] and isinstance(root["blocks"][0], dict):
+        # vanilla structure block file
+        pal_list = root.get("palette") or (root.get("palettes") or [[]])[0]
+        palette = [state_string(p) for p in pal_list]
+        return _pack(palette, ((b["pos"][0], b["pos"][1], b["pos"][2], b["state"]) for b in root["blocks"]))
+    # mod blueprint: palette + int quads (x, y, z, index), absolute coordinates; air = "dig here"
     palette = [state_string(p) for p in root.get("palette", [])]
     b = root.get("blocks", [])
-    blocks = [[b[i], b[i + 1], b[i + 2], b[i + 3]] for i in range(0, len(b) - 3, 4)]
-    return {"name": root.get("name", Path(path).stem), "palette": palette, "blocks": blocks}
+    return _pack(palette, ((b[i], b[i + 1], b[i + 2], b[i + 3]) for i in range(0, len(b) - 3, 4)))
 
 
-# ---------------------------------------------------------------------------------------- listing
+def read_any(path):
+    path = Path(path)
+    root = read_nbt(path.read_bytes())
+    if path.suffix == ".litematic":
+        return read_litematic(root)
+    if path.suffix == ".nbt":
+        return read_structure_or_blueprint(root)
+    return read_sponge(root)
 
-def list_sites(cfg):
+
+def build_payload(path):
+    """Compact transfer for the viewer: base64 little-endian uint16 x, y, z, palette index per block."""
+    pal, xs, ys, zs, ids, origin = read_any(path)
+    flat = array("H")
+    for i in range(len(xs)):
+        flat.extend((xs[i], ys[i], zs[i], ids[i]))
+    if sys.byteorder != "little":
+        flat.byteswap()
+    size = [max(xs) + 1, max(ys) + 1, max(zs) + 1] if xs else [0, 0, 0]
+    return {"palette": pal, "count": len(xs), "size": size, "origin": origin, "blocksB64": base64.b64encode(flat.tobytes()).decode()}
+
+
+# ---------------------------------------------------------------------------------------- library
+
+def _entry(path, source, **extra):
+    st = path.stat()
+    return {"name": path.stem.replace("_", " ").title(), "file": path.name, "path": str(path), "source": source,
+            "format": path.suffix[1:], "mtime": st.st_mtime, "bytes": st.st_size, **extra}
+
+
+def list_builds(cfg):
+    """The active schematics: the files added in the studio (kept in studio/data/uploads/), newest first. One saved
+    with its terrain parts (X.schem + X_building.schem + X_terrain.schem) is one entry with both parts."""
     out = []
-    for gd in cfg["gameDirs"]:
-        d = Path(gd) / "freecam_ghosts" / "exports"
-        if d.is_dir():
-            for f in sorted(d.glob("*.json.gz"), key=lambda p: -p.stat().st_mtime):
-                out.append({"name": f.name[:-8], "path": str(f), "source": "export", "gameDir": gd})
-    return out
-
-
-def list_blueprints(cfg):
-    out = []
-    for gd in cfg["gameDirs"]:
-        root = Path(gd) / "freecam_ghosts"
-        if not root.is_dir():
-            continue
-        for world in root.iterdir():
-            if not world.is_dir() or world.name in ("exports", "styles"):
+    if UPLOADS.is_dir():
+        for f in UPLOADS.iterdir():
+            if f.suffix not in FORMATS or f.stem.endswith(("_building", "_terrain")):
                 continue
-            for dim in world.iterdir():
-                if dim.is_dir():
-                    for f in sorted(dim.glob("*.nbt"), key=lambda p: -p.stat().st_mtime):
-                        out.append({"name": f.stem.replace("_", " "), "path": str(f), "world": world.name,
-                                    "dimension": dim.name})
+            b, t = f.with_name(f.stem + "_building" + f.suffix), f.with_name(f.stem + "_terrain" + f.suffix)
+            extra = {"building": str(b), "terrain": str(t)} if b.is_file() and t.is_file() else {}
+            out.append(_entry(f, "Uploaded", **extra))
+    out.sort(key=lambda e: -e["mtime"])
     return out
 
 
-def sanitize(s):
-    return "".join(c if c.isalnum() or c in "._-" else "_" for c in s)
-
-
-def world_folder_for(blueprint_path, cfg):
-    """freecam_ghosts/<worldId>/<dim>/x.nbt -> the world save folder holding its region files."""
-    bp = Path(blueprint_path)
-    world_id = bp.parent.parent.name
-    game_dir = bp.parent.parent.parent.parent
-    mapped = cfg.get("serverWorlds", {}).get(world_id)
-    if mapped:
-        return Path(mapped)
-    if world_id.startswith("sp_"):
-        saves = game_dir / "saves"
-        if saves.is_dir():
-            for w in saves.iterdir():
-                if sanitize(w.name) == world_id[3:]:
-                    return w
-    return None
-
-
-def design_site(blueprint_path, cfg, margin=12):
-    """Terrain around a blueprint, read from the world's region files on disk."""
-    from region import read_area, region_dir
-    bp = read_blueprint(blueprint_path)
-    if not bp["blocks"]:
-        raise ValueError("this blueprint has nothing left in it (it's fully built) - pick another, "
-                         "or use /design export to view the area")
-    world = world_folder_for(blueprint_path, cfg)
-    if world is None:
-        raise ValueError("can't find this world's files - add it under serverWorlds in config.json")
-    dim = Path(blueprint_path).parent.name
-    xs = [b[0] for b in bp["blocks"]]; ys = [b[1] for b in bp["blocks"]]; zs = [b[2] for b in bp["blocks"]]
-    x0, x1, z0, z1 = min(xs) - margin, max(xs) + margin, min(zs) - margin, max(zs) + margin
-    y0, y1 = max(-64, min(ys) - 12), min(319, max(ys) + 12)
-    return read_area(region_dir(world, dim), x0, z0, x1, z1, y0, y1, name=bp["name"],
-                     dimension=dim, site=[min(xs), min(zs), max(xs), max(zs)])
-
-
-def list_worlds(cfg):
-    """Singleplayer worlds (and configured server worlds) that have region files."""
+def game_dirs(cfg):
     out = []
     for gd in cfg["gameDirs"]:
-        saves = Path(gd) / "saves"
-        if saves.is_dir():
-            for w in sorted(saves.iterdir(), key=lambda p: -p.stat().st_mtime):
-                if (w / "region").is_dir():
-                    out.append({"name": w.name, "path": str(w), "gameDir": gd, "worldId": "sp_" + sanitize(w.name)})
-    for world_id, path in cfg.get("serverWorlds", {}).items():
-        out.append({"name": f"Server: {world_id}", "path": path, "gameDir": cfg["gameDirs"][0], "worldId": world_id})
+        p = Path(gd)
+        label = ("CurseForge: " + p.name if "curseforge" in str(p).lower() else
+                 "Dev client" if p.name == "run" else "Minecraft launcher" if p == Path(_default_game_dir()) else p.name)
+        out.append({"path": gd, "label": label, "exists": p.is_dir()})
     return out
 
 
-def world_allowed(path, cfg):
-    return any(Path(path).resolve() == Path(w["path"]).resolve() for w in list_worlds(cfg))
-
-
-# ---- NBT writing (just what blueprints need)
-
-def _nbt_str(s):
-    b = s.encode("utf8")
-    return struct.pack(">H", len(b)) + b
-
-
-def _nbt_payload(v):
-    if isinstance(v, bool):
-        return b"\x01", struct.pack(">b", 1 if v else 0)
-    if isinstance(v, str):
-        return b"\x08", _nbt_str(v)
-    if isinstance(v, dict):
-        body = b""
-        for k, x in v.items():
-            t, p = _nbt_payload(x)
-            body += t + _nbt_str(k) + p
-        return b"\x0a", body + b"\x00"
-    if isinstance(v, tuple) and v and v[0] == "intarray":
-        arr = v[1]
-        return b"\x0b", struct.pack(">i", len(arr)) + struct.pack(">%di" % len(arr), *arr)
-    if isinstance(v, list):
-        if not v:
-            return b"\x09", b"\x0a" + struct.pack(">i", 0)
-        t0, _ = _nbt_payload(v[0])
-        return b"\x09", t0 + struct.pack(">i", len(v)) + b"".join(_nbt_payload(x)[1] for x in v)
-    raise TypeError(type(v))
-
-
-def write_nbt(root):
-    t, p = _nbt_payload(root)
-    return gzip.compress(t + _nbt_str("") + p)
-
-
-def parse_state_string(s):
-    name, props = s, {}
-    if "[" in s:
-        name, rest = s.split("[", 1)
-        for kv in rest.rstrip("]").split(","):
-            if "=" in kv:
-                k, v = kv.split("=", 1)
-                props[k] = v
-    if ":" not in name:
-        name = "minecraft:" + name
-    return name, props
-
-
-def export_blueprint(req, cfg):
-    """Write a studio design as a mod blueprint: <gameDir>/freecam_ghosts/<worldId>/<dimension>/<name>.nbt"""
-    game_dir = req["gameDir"]
-    if game_dir not in cfg["gameDirs"]:
-        raise ValueError("unknown game dir")
-    folder = Path(game_dir) / "freecam_ghosts" / sanitize(req["worldId"]) / sanitize(req.get("dimension", "minecraft_overworld"))
-    folder.mkdir(parents=True, exist_ok=True)
-    index, palette, data = {}, [], []
-    for x, y, z, s in req["blocks"]:
-        if s not in index:
-            index[s] = len(palette)
-            name, props = parse_state_string(s)
-            entry = {"Name": name}
-            if props:
-                entry["Properties"] = props
-            palette.append(entry)
-        data += [int(x), int(y), int(z), index[s]]
-    root = {"palette": palette, "blocks": ("intarray", data), "name": req["name"], "visible": True}
-    f = folder / (sanitize(req["name"]) + ".nbt")
-    f.write_bytes(write_nbt(root))
-    return {"saved": str(f), "blocks": len(req["blocks"])}
-
-
-def list_styles(cfg):
-    out = {}
-    dirs = [HERE / "styles"] + [Path(gd) / "freecam_ghosts" / "styles" for gd in cfg["gameDirs"]]
-    for d in dirs:
-        if d.is_dir():
-            for f in sorted(d.glob("*.json")):
-                try:
-                    s = json.loads(f.read_text())
-                    s.setdefault("id", f.stem)
-                    out[s["id"]] = s
-                except Exception as e:
-                    out[f.stem] = {"id": f.stem, "error": str(e)}
-    return list(out.values())
-
-
-def allowed(path, cfg):
-    """Only serve files under the configured game dirs."""
+def readable(path, cfg):
+    """Only serve files the library lists from."""
     p = Path(path).resolve()
-    for gd in cfg["gameDirs"]:
-        try:
-            p.relative_to(Path(gd).resolve())
-            return True
-        except ValueError:
-            pass
-    return False
+    roots = [OUT, UPLOADS]
+    return p.suffix in FORMATS and p.is_file() and any(r.resolve() in p.parents for r in roots)
+
+
+def send_to_game(req, cfg):
+    """Copy a schematic into <game dir>/freecam_ghosts/import/ so /ghost import can place it."""
+    src = Path(req["path"])
+    if not readable(src, cfg):
+        raise ValueError("unknown file")
+    if req["gameDir"] not in cfg["gameDirs"]:
+        raise ValueError("unknown game folder")
+    name = "".join(c if c.isalnum() or c in "._-" else "_" for c in (req.get("name") or src.stem)) + src.suffix
+    dest_dir = Path(req["gameDir"]) / "freecam_ghosts" / "import"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest_dir / name)
+    return {"saved": str(dest_dir / name), "command": f'/ghost import "{name}"'}
+
+
+def save_upload(name, raw):
+    name = "".join(c if c.isalnum() or c in "-_." else "_" for c in Path(name).name)[-80:]
+    if Path(name).suffix not in FORMATS:
+        raise ValueError("expected a .schem, .litematic or .nbt file")
+    UPLOADS.mkdir(parents=True, exist_ok=True)
+    dest = UPLOADS / name
+    dest.write_bytes(raw)
+    try:
+        read_any(dest)  # fail now if it can't be read
+    except Exception:
+        dest.unlink()
+        raise
+    # A build from this repo (out/) that was saved with its terrain: bring its building/terrain parts along, so the
+    # materials count only what has to be built and Send can give the auto-builder just the building.
+    if OUT.is_dir():
+        for twin in OUT.rglob(name):
+            b = twin.with_name(twin.stem + "_building" + twin.suffix)
+            t = twin.with_name(twin.stem + "_terrain" + twin.suffix)
+            if b.is_file() and t.is_file() and twin.read_bytes() == raw:
+                shutil.copyfile(b, UPLOADS / b.name)
+                shutil.copyfile(t, UPLOADS / t.name)
+                break
+    return {"path": str(dest)}
+
+
+def remove_upload(path):
+    p = Path(path).resolve()
+    if UPLOADS.resolve() not in p.parents:
+        raise ValueError("not an active schematic")
+    for f in (p, p.with_name(p.stem + "_building" + p.suffix), p.with_name(p.stem + "_terrain" + p.suffix)):
+        f.unlink(missing_ok=True)
+    return {"removed": p.name}
 
 
 # ---------------------------------------------------------------------------------------- server
@@ -336,12 +373,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def send_file(self, path, ctype, gz=False):
+    def send_file(self, path, ctype):
         data = Path(path).read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        if gz:
-            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-cache")
         self.end_headers()
@@ -362,57 +397,15 @@ class Handler(SimpleHTTPRequestHandler):
             if url.path.startswith("/mc/"):
                 f = (ASSETS / urllib.parse.unquote(url.path[4:])).resolve()
                 if ASSETS.resolve() in f.parents and f.is_file():
-                    ctype = "image/png" if f.suffix == ".png" else "application/json"
-                    return self.send_file(f, ctype)
+                    return self.send_file(f, "image/png" if f.suffix == ".png" else "application/json")
                 return self.send_json({"error": "not found"}, 404)
-            if url.path == "/api/sites":
-                return self.send_json(list_sites(cfg))
-            if url.path == "/api/blueprints":
-                return self.send_json(list_blueprints(cfg))
-            if url.path == "/api/site":
+            if url.path == "/api/builds":
+                return self.send_json({"builds": list_builds(cfg), "gameDirs": game_dirs(cfg)})
+            if url.path == "/api/build":
                 p = q["path"][0]
-                if allowed(p, cfg):
-                    return self.send_file(p, "application/json", gz=True)
-            if url.path == "/api/blueprint":
-                p = q["path"][0]
-                if allowed(p, cfg):
-                    return self.send_json(read_blueprint(p))
-            if url.path == "/api/worlds":
-                return self.send_json(list_worlds(cfg))
-            if url.path == "/api/styles":
-                return self.send_json(list_styles(cfg))
-            if url.path == "/api/area":
-                from region import read_around_fast, region_dir
-                world = q["world"][0]
-                if not world_allowed(world, cfg):
-                    return self.send_json({"error": "unknown world"}, 403)
-                dim = q.get("dim", ["minecraft_overworld"])[0]
-                r = max(8, min(256, int(q.get("r", ["32"])[0])))
-                data = read_around_fast(region_dir(world, dim), int(float(q["x"][0])), int(float(q["z"][0])), r,
-                                   name=f"{Path(world).name} @ {q['x'][0]},{q['z'][0]}", dimension=dim)
-                return self.send_json(data)
-            if url.path == "/api/recon_status":
-                return self.send_json(recon_status(q.get("id", [""])[0], cfg))
-            if url.path == "/api/pictures":
-                pics = DATA / "pictures"
-                files = sorted(pics.glob("*"), key=lambda p: -p.stat().st_mtime) if pics.is_dir() else []
-                return self.send_json([{"name": f.name, "url": "/pictures/" + f.name} for f in files])
-            if url.path.startswith("/meshes/"):
-                f = (DATA / "meshes" / urllib.parse.unquote(url.path[8:])).resolve()
-                if (DATA / "meshes").resolve() in f.parents and f.is_file():
-                    return self.send_file(f, "application/octet-stream")
-            if url.path == "/mesh":
-                return self.send_file(WEB / "mesh.html", "text/html")
-            if url.path.startswith("/pictures/"):
-                f = (DATA / "pictures" / urllib.parse.unquote(url.path[10:])).resolve()
-                if (DATA / "pictures").resolve() in f.parents and f.is_file():
-                    ext = f.suffix.lower()
-                    ctype = {".png": "image/png", ".webp": "image/webp", ".gif": "image/gif"}.get(ext, "image/jpeg")
-                    return self.send_file(f, ctype)
-            if url.path == "/api/design_site":
-                p = q["path"][0]
-                if allowed(p, cfg):
-                    return self.send_json(design_site(p, cfg))
+                if readable(p, cfg):
+                    return self.send_json(build_payload(p))
+                return self.send_json({"error": "unknown file"}, 403)
             self.send_json({"error": "not found"}, 404)
         except Exception as e:
             self.send_json({"error": str(e)}, 500)
@@ -420,99 +413,26 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         url = urllib.parse.urlparse(self.path)
         try:
-            if url.path == "/api/export_blueprint":
-                n = int(self.headers.get("Content-Length", 0))
-                req = json.loads(self.rfile.read(n))
-                return self.send_json(export_blueprint(req, self.cfg))
-            if url.path == "/api/recon":
-                n = int(self.headers.get("Content-Length", 0))
-                return self.send_json(start_recon(json.loads(self.rfile.read(n)), self.cfg))
-            if url.path == "/api/picture":
-                n = int(self.headers.get("Content-Length", 0))
-                raw = self.rfile.read(n)
-                name = urllib.parse.parse_qs(url.query).get("name", ["picture.png"])[0]
-                name = "".join(c if c.isalnum() or c in "-_." else "_" for c in name)[-80:]
-                pics = DATA / "pictures"
-                pics.mkdir(parents=True, exist_ok=True)
-                (pics / name).write_bytes(raw)
-                return self.send_json({"name": name, "url": "/pictures/" + name})
-        except Exception as e:
-            return self.send_json({"error": str(e)}, 500)
-        if url.path == "/api/screenshot":
             n = int(self.headers.get("Content-Length", 0))
             raw = self.rfile.read(n)
-            shots = DATA / "screenshots"
-            shots.mkdir(parents=True, exist_ok=True)
-            name = urllib.parse.parse_qs(url.query).get("name", ["shot"])[0]
-            name = "".join(c if c.isalnum() or c in "-_" else "_" for c in name)
-            f = shots / f"{name}.png"
-            f.write_bytes(raw)
-            return self.send_json({"saved": str(f)})
-        self.send_json({"error": "not found"}, 404)
-
-
-# ------------------------------------------------------------------------------- picture -> build (recon)
-RECON_JOBS = {}
-
-
-def recon_dir(cfg):
-    return Path(cfg.get("reconDir", Path(__file__).resolve().parent.parent))
-
-
-def start_recon(req, cfg):
-    """Run the recon pipeline (picture -> 3D -> blocks) in the background; the blueprint lands in the game folder."""
-    import subprocess
-    import threading
-    import uuid
-    rd = recon_dir(cfg)
-    py = rd / ".venv" / "Scripts" / "python.exe"
-    if not py.is_file():
-        raise ValueError(f"recon pipeline not found at {rd}")
-    pic = (DATA / "pictures" / Path(req["picture"]).name).resolve()
-    if not pic.is_file():
-        raise ValueError("picture not found - upload it first")
-    name = "".join(c if c.isalnum() or c in " -_" else "_" for c in req.get("name") or pic.stem).strip()[:60] or "Recon"
-    width = max(6, min(96, int(req.get("width", 16))))
-    args = [str(py), "-W", "ignore", "scripts/pipeline.py", str(pic), name, "--width", str(width)]
-    at = req.get("at")
-    if at:
-        args += ["--at", str(int(at[0])), str(int(at[1]))]
-        if req.get("worldPath"):
-            args += ["--world", req["worldPath"]]
-    else:
-        args += ["--at", "0", "0", "--ground", "64"]
-    if req.get("gameDir"):
-        args += ["--game-dir", req["gameDir"]]
-    if req.get("worldId"):
-        args += ["--world-id", req["worldId"]]
-    job = {"id": uuid.uuid4().hex[:8], "name": name, "state": "running", "log": "", "safe": name.replace(" ", "_")}
-    RECON_JOBS[job["id"]] = job
-
-    def run():
-        try:
-            r = subprocess.run(args, cwd=rd, capture_output=True, text=True)
-            job["log"] = (r.stdout + r.stderr)[-6000:]
-            job["state"] = "done" if r.returncode == 0 else "failed"
-        except Exception as e:  # report, don't crash the server
-            job["log"], job["state"] = str(e), "failed"
-
-    threading.Thread(target=run, daemon=True).start()
-    return {"id": job["id"], "name": name}
-
-
-def recon_status(job_id, cfg):
-    job = RECON_JOBS.get(job_id)
-    if not job:
-        return {"error": "unknown job"}
-    out = recon_dir(cfg) / "out"
-    stage = "blocks" if (out / f"{job['safe']}_painted.glb").exists() else \
-        "paint (texturing all sides)" if (out / f"{job['safe']}_hunyuan.glb").exists() else "shape (3D model)"
-    return {"state": job["state"], "stage": stage, "name": job["name"], "log": job["log"][-1500:]}
+            if url.path == "/api/send":
+                return self.send_json(send_to_game(json.loads(raw), self.cfg))
+            if url.path == "/api/remove":
+                return self.send_json(remove_upload(json.loads(raw)["path"]))
+            if url.path == "/api/upload":
+                name = urllib.parse.parse_qs(url.query).get("name", ["upload.schem"])[0]
+                return self.send_json(save_upload(name, raw))
+            self.send_json({"error": "not found"}, 404)
+        except Exception as e:
+            self.send_json({"error": str(e)}, 500)
 
 
 def main():
     cfg = load_config()
     jar = Path(cfg["clientJar"])
+    fetched = ROOT / "corpus" / "downloads" / "client-1.21.1.jar"  # from scripts/fetch_corpus.py vanilla
+    if not jar.is_file() and fetched.is_file():
+        jar = fetched
     if not jar.is_file():
         sys.exit(f"Minecraft client jar not found: {jar}  (set clientJar in {CONFIG})")
     ensure_assets(jar)

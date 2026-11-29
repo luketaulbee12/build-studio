@@ -1,10 +1,12 @@
+// Build Studio: pick a build, look at it layer by layer, see its materials, send it to the game.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { buildMeshes } from './mesher.js';
-import { Terrain, design as runDesign, blockName } from './designer.js';
 
 const $ = id => document.getElementById(id);
 const status = msg => { $('status').textContent = msg; };
+const busy = msg => { $('busy').textContent = msg || ''; $('busy').style.display = msg ? 'block' : 'none'; };
+const fmt = n => n.toLocaleString('en-US');
 
 // ------------------------------------------------------------------------------- three.js
 const view = $('view');
@@ -14,11 +16,19 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 view.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9ec8ff);
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 2000);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 4000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-const overlay = new THREE.Group();
-scene.add(overlay);
+
+// flat ground under builds that come without terrain
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x6f9e4a }));
+ground.rotation.x = -Math.PI / 2;
+ground.visible = false;
+scene.add(ground);
+// outline of the current layer
+const layerBox = new THREE.Box3Helper(new THREE.Box3(), 0xffd34d);
+layerBox.visible = false;
+scene.add(layerBox);
 
 function resize() {
   const r = view.getBoundingClientRect();
@@ -36,365 +46,312 @@ resize();
 
 // ------------------------------------------------------------------------------- state
 const S = {
-  worlds: [], exports: [], blueprints: [], styles: [],
-  site: null, terrain: null, origin: [0, 0, 0],
-  plot: null, picking: null,
-  style: null, result: null, blueprint: null,
-  meshes: null, framed: false,
+  builds: [], gameDirs: [], entry: null,
+  grid: null,      // { w, h, d, palette, bIdx, tIdx } - building and terrain parts in one frame
+  meshes: null,
 };
 
-async function getJSON(url) {
-  const r = await fetch(url);
+async function getJSON(url, opts) {
+  const r = await fetch(url, opts);
   const j = await r.json();
   if (j && j.error) throw new Error(j.error);
   return j;
 }
 
-async function init() {
-  [S.worlds, S.exports, S.blueprints, S.styles] = await Promise.all([
-    getJSON('/api/worlds'), getJSON('/api/sites'), getJSON('/api/blueprints'), getJSON('/api/styles')]);
-  $('world').innerHTML = S.worlds.map((w, i) =>
-    `<option value="${i}">${w.name}  ·  ${w.gameDir.includes('curseforge') ? 'CurseForge' : 'test client'}</option>`).join('');
-  $('export').innerHTML = '<option value="">…or an export from /design export</option>'
-    + S.exports.map((s, i) => `<option value="${i}">${s.name}</option>`).join('');
-  $('bp').innerHTML = S.blueprints.map((b, i) => `<option value="${i}">${b.name} · ${b.world}</option>`).join('');
-  $('style').innerHTML = S.styles.filter(s => !s.error).map((s, i) =>
-    `<option value="${i}">${s.name || s.id}</option>`).join('');
-  selectStyle(0);
-  await refreshPictures();
+// ------------------------------------------------------------------------------- library
+const ago = t => {
+  const s = Date.now() / 1000 - t;
+  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`;
+  return `${Math.round(s / 86400)} d ago`;
+};
+
+async function loadLibrary(selectPath) {
+  const j = await getJSON('/api/builds');
+  S.builds = j.builds;
+  S.gameDirs = j.gameDirs;
+  $('gameDir').innerHTML = S.gameDirs.map((g, i) =>
+    `<option value="${i}">${g.label}${g.exists ? '' : ' (not found)'}</option>`).join('');
+  const firstReal = S.gameDirs.findIndex(g => g.exists);
+  if (firstReal >= 0) $('gameDir').value = firstReal;
+  renderList();
+  const e = S.builds.find(b => b.path === selectPath) || (!S.entry && S.builds[0]);
+  if (e) await open(e);
 }
 
-// ------------------------------------------------------------------------------- terrain
-async function loadArea() {
-  const w = S.worlds[$('world').value];
-  const x = $('ax').value, z = $('az').value, r = $('ar').value || 32;
-  if (!w || x === '' || z === '') { status('Pick a world and type the X and Z of the spot.'); return; }
-  status('Reading terrain from the world files…');
-  const site = await getJSON(`/api/area?world=${encodeURIComponent(w.path)}&x=${x}&z=${z}&r=${r}`);
-  if (site.blocksB64) {  // compact transfer: little-endian uint16 palette indices
-    const bin = atob(site.blocksB64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    site.blocks = new Uint16Array(bytes.buffer);
-    delete site.blocksB64;
+function renderList() {
+  $('count').textContent = S.builds.length ? `${S.builds.length}` : '';
+  $('list').innerHTML = S.builds.map(b => `<div class="entry">
+      <button class="item${S.entry && S.entry.path === b.path ? ' sel' : ''}" data-path="${encodeURIComponent(b.path)}" title="${b.file}">
+        <b>${b.name}</b><small>.${b.format} · added ${ago(b.mtime)}</small></button>
+      <button class="x" data-remove="${encodeURIComponent(b.path)}" title="Remove from active schematics">×</button>
+    </div>`).join('') || '<div class="muted">None yet.</div>';
+  for (const el of $('list').querySelectorAll('.item')) {
+    el.onclick = guard(() => open(S.builds.find(b => b.path === decodeURIComponent(el.dataset.path))));
   }
-  setSite(site, w);
-}
-
-// Superflat: flat grass sized to the selected blueprint, so a build can be judged without any terrain.
-async function loadFlat() {
-  const b = S.blueprints[$('bp').value];
-  if (!b) { status('Pick a blueprint under "Show existing blueprint" first.'); return; }
-  $('showBp').checked = true;
-  S.blueprint = await getJSON('/api/blueprint?path=' + encodeURIComponent(b.path));
-  const solid = S.blueprint.blocks.filter(([, , , pi]) => !/:(air|cave_air|void_air)$/.test(S.blueprint.palette[pi]));
-  if (!solid.length) { status('That blueprint is empty.'); return; }
-  let [x0, y0, z0, x1, y1, z1] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
-  for (const [x, y, z] of solid) {
-    x0 = Math.min(x0, x); y0 = Math.min(y0, y); z0 = Math.min(z0, z);
-    x1 = Math.max(x1, x); y1 = Math.max(y1, y); z1 = Math.max(z1, z);
+  for (const el of $('list').querySelectorAll('.x')) {
+    el.onclick = guard(() => remove(decodeURIComponent(el.dataset.remove)));
   }
-  const m = 12, ground = y0 - 1;
-  const origin = [x0 - m, ground - 2, z0 - m];
-  const w = x1 - x0 + 1 + 2 * m, d = z1 - z0 + 1 + 2 * m, h = y1 - ground + 6;
-  const blocks = new Uint16Array(w * d * h);  // palette: 0 air, 1 dirt, 2 grass
-  for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) {
-    const i = (x * d + z) * h;
-    blocks[i] = 1; blocks[i + 1] = 1; blocks[i + 2] = 2;
-  }
-  await setSite({ name: 'superflat', origin, size: [w, h, d], site: [x0, z0, x1, z1],
-            palette: ['minecraft:air', 'minecraft:dirt', 'minecraft:grass_block[snowy=false]'], blocks }, null);
-  S.plot = { x0, z0, x1, z1 };
-  status(`Superflat preview of "${b.name}" (${x1 - x0 + 1} x ${z1 - z0 + 1}, ${y1 - y0 + 1} tall).`);
 }
 
-async function loadExport() {
-  const e = S.exports[$('export').value];
-  if (!e) return;
-  status('Loading export…');
-  const site = await getJSON('/api/site?path=' + encodeURIComponent(e.path));
-  setSite(site, null);
-  const [x0, z0, x1, z1] = site.site;
-  S.plot = { x0, z0, x1, z1 };
-  showPlot();
-  regenerate();
+async function remove(path) {
+  await getJSON('/api/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }) });
+  if (S.entry && S.entry.path === path) clearView();
+  await loadLibrary();
 }
 
-function setSite(site, world) {
-  S.site = site;
-  S.world = world;
-  S.terrain = new Terrain(site);
-  S.origin = site.origin;
-  S.plot = null;
-  S.result = null;
-  S.framed = false;
-  showPlot();
-  return rebuild().then(() => status('Terrain loaded. Now "Pick plot" and click two corners on the ground.'));
+function clearView() {
+  S.entry = null;
+  S.grid = null;
+  if (S.meshes) for (const m of [S.meshes.solid, S.meshes.translucent]) { scene.remove(m); m.geometry.dispose(); }
+  S.meshes = null;
+  ground.visible = layerBox.visible = false;
+  for (const id of ['viewSec', 'matSec', 'sendSec']) $(id).hidden = true;
+  $('empty').hidden = false;
+  status('Add a schematic to start.');
 }
 
-// ------------------------------------------------------------------------------- design
-function selectStyle(i) {
-  const st = S.styles.filter(s => !s.error)[i];
-  if (!st) return;
-  S.style = JSON.parse(JSON.stringify(st));
-  syncControls();
-  $('bpName').value = S.style.name || S.style.id;
-  regenerate();
+// ------------------------------------------------------------------------------- loading a build
+function decode(part) {
+  const bin = atob(part.blocksB64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Uint16Array(bytes.buffer);
 }
 
-function syncControls() {
-  for (const k of ['floors', 'floorHeight', 'maxWidth', 'maxDepth', 'roof', 'foundation']) {
-    const el = $('p_' + k);
-    const v = S.style[k];
-    el.value = v ?? (k === 'roof' ? 'gable' : k === 'foundation' ? 'auto' : k === 'floors' ? 1 : k === 'floorHeight' ? 4 : 0);
-  }
-  $('styleJson').value = JSON.stringify(S.style, null, 2);
-}
-
-function readControls() {
-  for (const k of ['floors', 'floorHeight', 'maxWidth', 'maxDepth']) S.style[k] = Number($('p_' + k).value) || 0;
-  S.style.roof = $('p_roof').value;
-  S.style.foundation = $('p_foundation').value;
-  $('styleJson').value = JSON.stringify(S.style, null, 2);
-}
-
-let regenTimer = null;
-function regenerate() {
-  clearTimeout(regenTimer);
-  regenTimer = setTimeout(async () => {
-    if (!S.terrain || !S.plot || !S.style) { await rebuild(); return; }
-    try {
-      const t0 = performance.now();
-      S.result = runDesign(S.terrain, S.style, S.plot, $('front').value);
-      await rebuild();
-      status(`${S.style.name || S.style.id}: ${S.result.summary}\n(${Math.round(performance.now() - t0)} ms)`);
-    } catch (e) {
-      console.error(e);
-      status('Design error: ' + e.message);
+async function open(entry) {
+  if (!entry) return;
+  S.entry = entry;
+  renderList();
+  busy(`Loading ${entry.name}…`);
+  const t0 = performance.now();
+  const paths = entry.building ? [entry.building, entry.terrain] : [entry.path];
+  const parts = await Promise.all(paths.map(p => getJSON('/api/build?path=' + encodeURIComponent(p))));
+  // one frame for both parts
+  const lo = [0, 1, 2].map(k => Math.min(...parts.filter(p => p.count).map(p => p.origin[k])));
+  const hi = [0, 1, 2].map(k => Math.max(...parts.filter(p => p.count).map(p => p.origin[k] + p.size[k])));
+  if (!isFinite(lo[0])) { busy(); status(`"${entry.name}" is empty (a blueprint shrinks as it gets built).`); return; }
+  const [w, h, d] = [0, 1, 2].map(k => hi[k] - lo[k]);
+  const palette = [], lookup = new Map();
+  const arrays = parts.map(() => new Int32Array(w * h * d).fill(-1));
+  parts.forEach((p, pi) => {
+    const ids = p.palette.map(s => { if (!lookup.has(s)) { lookup.set(s, palette.length); palette.push(s); } return lookup.get(s); });
+    const flat = decode(p), [ox, oy, oz] = [0, 1, 2].map(k => p.origin[k] - lo[k]), a = arrays[pi];
+    for (let i = 0; i < flat.length; i += 4) {
+      a[((flat[i] + ox) * d + (flat[i + 2] + oz)) * h + flat[i + 1] + oy] = ids[flat[i + 3]];
     }
-  }, 120);
+  });
+  S.grid = { w, h, d, palette, bIdx: arrays[0], tIdx: arrays[1] || null, counts: parts.map(p => p.count) };
+
+  // the building part's own vertical range drives the layer slider
+  let yMin = h, yMax = 0;
+  const b = S.grid.bIdx;
+  for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) {
+    const base = (x * d + z) * h;
+    for (let y = 0; y < h; y++) if (b[base + y] >= 0) { if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
+  }
+  S.grid.yMin = yMin; S.grid.yMax = yMax;
+  $('layer').min = yMin; $('layer').max = yMax; $('layer').value = yMax;
+  $('onlyLayer').checked = false;
+  $('dims').textContent = `${w} × ${d} × ${yMax - yMin + 1} tall`;
+
+  for (const id of ['viewSec', 'matSec', 'sendSec']) $(id).hidden = false;
+  $('empty').hidden = true;
+  $('sent').hidden = true;
+  $('sendName').value = entry.file.replace(/\.[^.]+$/, '');
+  $('part').innerHTML = entry.building
+    ? '<option value="building">Building only (the auto-builder places this on your ground)</option><option value="all">Building + its terrain</option>'
+    : `<option value="all">${entry.file}</option>`;
+  $('part').disabled = !entry.building;
+
+  showMaterials();
+  await rebuild(true);
+  const n = S.grid.counts[0];
+  status(`${entry.name}: ${fmt(n)} blocks to build${S.grid.tIdx ? `, on ${fmt(S.grid.counts[1])} blocks of terrain` : ''}.`
+    + `\nLoaded in ${Math.round(performance.now() - t0)} ms.`);
+  busy();
 }
 
 // ------------------------------------------------------------------------------- meshing
-function makeGrid() {
-  const site = S.site;
-  const [w, h, d] = site.size;
-  const [ox, oy, oz] = site.origin;
-  const palette = site.palette.slice();
-  const airLike = s => /:(air|cave_air|void_air)$/.test(s.split('[')[0]);
-  const blocks = Int32Array.from(site.blocks, i => (airLike(palette[i]) ? -1 : i));
-  const designCells = new Set();
-  const lookup = new Map(palette.map((s, i) => [s, i]));
-  const idOf = s => {
-    if (airLike(s)) return -1;
-    if (!lookup.has(s)) { lookup.set(s, palette.length); palette.push(s); }
-    return lookup.get(s);
-  };
-  const apply = (x, y, z, s) => {
-    const lx = x - ox, ly = y - oy, lz = z - oz;
-    if (lx < 0 || ly < 0 || lz < 0 || lx >= w || ly >= h || lz >= d) return;
-    const i = (lx * d + lz) * h + ly;
-    blocks[i] = idOf(s);
-    designCells.add(i);
-  };
-  if ($('showDesign').checked && S.result) {
-    for (const [k, s] of S.result.blocks) { const [x, y, z] = k.split(',').map(Number); apply(x, y, z, s); }
-  }
-  if ($('showBp').checked && S.blueprint) {
-    for (const [x, y, z, pi] of S.blueprint.blocks) apply(x, y, z, S.blueprint.palette[pi]);
-  }
+function viewGrid() {
+  const g = S.grid, cut = +$('layer').value, only = $('onlyLayer').checked, terrain = !!g.tIdx;
   return {
-    w, h, d, palette,
-    get(x, y, z) { return x < 0 || y < 0 || z < 0 || x >= w || y >= h || z >= d ? -1 : blocks[(x * d + z) * h + y]; },
-    isDesign(x, y, z) { return designCells.has((x * d + z) * h + y); },
+    w: g.w, h: g.h, d: g.d, palette: g.palette,
+    get(x, y, z) {
+      if (x < 0 || y < 0 || z < 0 || x >= g.w || y >= g.h || z >= g.d || y > cut) return -1;
+      const i = (x * g.d + z) * g.h + y;
+      const b = g.bIdx[i];
+      if (b >= 0) return only && y !== cut ? -1 : b;
+      return terrain && !only ? g.tIdx[i] : -1;
+    },
+    isDesign() { return false; },
   };
 }
 
-let building = false, pending = false;
-async function rebuild() {
-  if (!S.site) return;
-  if (building) { pending = true; return; }
+let building = false, again = false;
+async function rebuild(reframe) {
+  if (!S.grid) return;
+  if (building) { again = true; return; }
   building = true;
   try {
-    const meshes = await buildMeshes(makeGrid(), { highlightDesign: $('tint').checked });
+    const meshes = await buildMeshes(viewGrid(), {});
     if (S.meshes) for (const m of [S.meshes.solid, S.meshes.translucent]) { scene.remove(m); m.geometry.dispose(); }
     S.meshes = meshes;
     scene.add(meshes.solid, meshes.translucent);
-    if (!S.framed) { frame(); S.framed = true; }
+    const g = S.grid, showGround = !g.tIdx || $('onlyLayer').checked;
+    const span = Math.max(g.w, g.d) * 3 + 64;
+    ground.scale.set(span, span, 1);
+    ground.position.set(g.w / 2, (showGround && !g.tIdx ? g.yMin : 0) - 0.01, g.d / 2);
+    ground.visible = showGround && !$('onlyLayer').checked;
+    const cut = +$('layer').value, partial = cut < g.yMax || $('onlyLayer').checked;
+    layerBox.box.set(new THREE.Vector3(0, cut, 0), new THREE.Vector3(g.w, cut + 1, g.d));
+    layerBox.visible = partial;
+    $('layerVal').textContent = cut >= g.yMax && !$('onlyLayer').checked
+      ? `all ${g.yMax - g.yMin + 1}` : `layer ${cut - g.yMin + 1} of ${g.yMax - g.yMin + 1}`;
+    if (reframe) frame();
   } finally {
     building = false;
-    if (pending) { pending = false; rebuild(); }
+    if (again) { again = false; rebuild(); }
   }
-}
-
-// ------------------------------------------------------------------------------- plot picking
-const raycaster = new THREE.Raycaster();
-renderer.domElement.addEventListener('pointerdown', e => { S.down = [e.clientX, e.clientY]; });
-renderer.domElement.addEventListener('pointerup', e => {
-  if (!S.picking || !S.meshes || !S.down) return;
-  if (Math.hypot(e.clientX - S.down[0], e.clientY - S.down[1]) > 5) return; // was a drag
-  const r = renderer.domElement.getBoundingClientRect();
-  raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-  const hit = raycaster.intersectObject(S.meshes.solid)[0];
-  if (!hit) return;
-  const p = hit.point.clone().addScaledVector(hit.face.normal, -0.01);
-  const wx = Math.floor(p.x) + S.origin[0], wz = Math.floor(p.z) + S.origin[2];
-  S.picking.push([wx, wz]);
-  if (S.picking.length === 1) {
-    status(`Corner 1: ${wx}, ${wz}. Click the opposite corner.`);
-  } else {
-    const [[x0, z0], [x1, z1]] = S.picking;
-    S.plot = { x0, z0, x1, z1 };
-    S.picking = null;
-    $('pickPlot').classList.remove('active');
-    S.framed = false;
-    showPlot();
-    regenerate();
-  }
-});
-
-function showPlot() {
-  overlay.clear();
-  if (!S.plot || !S.terrain) { $('plotInfo').textContent = 'No plot yet.'; return; }
-  const p = S.plot, [ox, oy, oz] = S.origin;
-  const x0 = Math.min(p.x0, p.x1), x1 = Math.max(p.x0, p.x1), z0 = Math.min(p.z0, p.z1), z1 = Math.max(p.z0, p.z1);
-  const y = S.terrain.ground((x0 + x1) >> 1, (z0 + z1) >> 1) + 1 - oy;
-  const box = new THREE.Box3(new THREE.Vector3(x0 - ox, y - 0.02, z0 - oz), new THREE.Vector3(x1 + 1 - ox, y + 0.1, z1 + 1 - oz));
-  overlay.add(new THREE.Box3Helper(box, 0xffd34d));
-  $('plotInfo').textContent = `Plot ${x1 - x0 + 1} × ${z1 - z0 + 1} at (${x0}, ${z0})`;
 }
 
 // ------------------------------------------------------------------------------- camera
-function frame(kind = 'iso') {
-  const [ox, oy, oz] = S.origin;
-  let c, r;
-  if (S.plot) {
-    const p = S.plot;
-    const cx = (p.x0 + p.x1) / 2 + 0.5, cz = (p.z0 + p.z1) / 2 + 0.5;
-    const gy = S.terrain.ground(Math.round(cx), Math.round(cz));
-    c = new THREE.Vector3(cx - ox, gy - oy + 4, cz - oz);
-    r = Math.max(Math.abs(p.x1 - p.x0), Math.abs(p.z1 - p.z0)) * 0.9 + 8;
-  } else {
-    const [w, h, d] = S.site.size;
-    c = new THREE.Vector3(w / 2, h / 2, d / 2);
-    r = Math.max(w, d) * 0.7;
-  }
+function frame() {
+  const g = S.grid;
+  if (!g) return;
+  const c = new THREE.Vector3(g.w / 2, (g.yMin + g.yMax) / 2, g.d / 2);
+  const r = Math.max(g.w, g.d, g.yMax - g.yMin) * 0.9 + 10;
   controls.target.copy(c);
-  const f = { south: [0, 1], north: [0, -1], east: [1, 0], west: [-1, 0] }[$('front').value];
-  if (kind === 'top') camera.position.copy(c).add(new THREE.Vector3(0.01, r * 2, 0.01));
-  else if (kind === 'front') camera.position.copy(c).add(new THREE.Vector3(f[0] * r * 1.3, r * 0.3, f[1] * r * 1.3));
-  else camera.position.copy(c).add(new THREE.Vector3((f[0] || 0.8) * r, r * 0.8, (f[1] || 0.8) * r));
+  const off = [0.9, 0.75, 1.1];
+  camera.position.copy(c).add(new THREE.Vector3(off[0] * r, off[1] * r, off[2] * r));
   controls.update();
 }
 
-// ------------------------------------------------------------------------------- pictures
-async function refreshPictures(select) {
-  const pics = await getJSON('/api/pictures');
-  $('picture').innerHTML = '<option value="">(none)</option>' + pics.map(p => `<option value="${p.url}">${p.name}</option>`).join('');
-  if (select) { $('picture').value = select; showPicture(select); }
+// ------------------------------------------------------------------------------- materials
+// What you need in your inventory to place a block state (null: nothing - air, the top half of a door...).
+function itemFor(state) {
+  const name = state.split('[')[0].replace('minecraft:', '');
+  const props = Object.fromEntries((state.match(/\[(.*)\]/)?.[1] || '').split(',').filter(Boolean).map(kv => kv.split('=')));
+  if (/^(air|cave_air|void_air|structure_void|piston_head|moving_piston|fire|soul_fire|bubble_column)$/.test(name)) return [];
+  if (props.half === 'upper' || props.part === 'head') return [];          // doors, tall plants, beds: one item
+  if (name === 'water') return props.level === '0' || !props.level ? [['water_bucket', 1]] : [];
+  if (name === 'lava') return props.level === '0' || !props.level ? [['lava_bucket', 1]] : [];
+  if (name.startsWith('potted_')) return [['flower_pot', 1], [name.slice(7), 1]];
+  let item = name
+    .replace(/^(soul_|redstone_)?wall_torch$/, (m, p) => (p || '') + 'torch')
+    .replace(/_wall_hanging_sign$/, '_hanging_sign').replace(/_wall_sign$/, '_sign').replace(/_wall_banner$/, '_banner')
+    .replace(/_wall_head$/, '_head').replace(/_wall_skull$/, '_skull').replace(/_wall_fan$/, '_fan')
+    .replace(/^dirt_path$|^farmland$/, 'dirt').replace(/^tall_seagrass$/, 'seagrass');
+  let n = 1;
+  if (name.endsWith('_slab') && props.type === 'double') n = 2;
+  if (props.candles) n = +props.candles;
+  if (props.pickles) n = +props.pickles;
+  if (name === 'snow' && props.layers) n = +props.layers;
+  return [[item, n]];
 }
 
-function showPicture(url) {
-  $('pic').style.display = url ? 'block' : 'none';
-  if (url) $('picImg').src = url;
+const stackSize = item => /(_sign|_banner|ender_pearl|snowball|egg)$/.test(item) ? 16 : /_bucket$/.test(item) ? 1 : 64;
+const pretty = item => item.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+function materials() {
+  const g = S.grid, counts = new Map(), perState = new Map();
+  for (const id of g.bIdx) if (id >= 0) perState.set(id, (perState.get(id) || 0) + 1);
+  for (const [id, n] of perState) for (const [item, k] of itemFor(g.palette[id])) counts.set(item, (counts.get(item) || 0) + n * k);
+  return [...counts].sort((a, b) => b[1] - a[1]);
 }
 
-async function uploadPicture(file) {
-  const res = await (await fetch('/api/picture?name=' + encodeURIComponent(file.name), { method: 'POST', body: file })).json();
-  await refreshPictures(res.url);
+function stacksText(item, n) {
+  const s = stackSize(item);
+  if (s === 1 || n < s) return '';
+  const full = Math.floor(n / s), rest = n % s;
+  return `${full} st${rest ? ' + ' + rest : ''}`;
 }
 
-// ------------------------------------------------------------------------------- picture -> blueprint
-async function buildFromPicture() {
-  const pic = $('picture').value;
-  if (!pic) { status('Pick or upload an inspiration picture first.'); return; }
-  const w = S.world || S.worlds[$('world').value];
-  const body = { picture: pic, width: +$('reconWidth').value || 16, name: (pic.split('/').pop() || 'Recon').replace(/\.[^.]+$/, '') };
-  if (S.plot && S.world) {  // put it on the picked plot, on the real ground
-    body.at = [Math.round((S.plot.x0 + S.plot.x1) / 2), Math.round((S.plot.z0 + S.plot.z1) / 2)];
-    body.worldPath = S.world.path;
-  }
-  if (w) { body.gameDir = w.gameDir; body.worldId = w.worldId; }
-  const job = await (await fetch('/api/recon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })).json();
-  if (job.error) { status('Error: ' + job.error); return; }
-  const t0 = Date.now();
-  for (;;) {
-    await new Promise(r => setTimeout(r, 3000));
-    const st = await getJSON('/api/recon_status?id=' + job.id);
-    const secs = Math.round((Date.now() - t0) / 1000);
-    if (st.state === 'running') { status(`Building "${job.name}" from the picture... ${st.stage} (${secs}s)`); continue; }
-    if (st.state === 'failed') { status('Picture build failed:\n' + st.log.slice(-600)); return; }
-    break;
-  }
-  S.blueprints = await getJSON('/api/blueprints');
-  $('bp').innerHTML = S.blueprints.map((b, i) => `<option value="${i}">${b.name} · ${b.world}</option>`).join('');
-  const i = S.blueprints.findIndex(b => b.name === job.name);
-  if (i >= 0) $('bp').value = i;
-  $('showBp').checked = true;
-  if (S.plot && S.world) { S.blueprint = await getJSON('/api/blueprint?path=' + encodeURIComponent(S.blueprints[i].path)); await rebuild(); }
-  else await loadFlat();
-  status(`"${job.name}" is ready - shown here, and listed in game under J.`);
+function showMaterials() {
+  const list = materials();
+  S.mats = list;
+  const total = list.reduce((a, [, n]) => a + n, 0);
+  const slots = list.reduce((a, [item, n]) => a + Math.ceil(n / stackSize(item)), 0);
+  $('matTotal').textContent = `${list.length} kinds · ${Math.ceil(slots / 27)} shulker${Math.ceil(slots / 27) === 1 ? '' : 's'}`;
+  $('mats').innerHTML = list.map(([item, n]) =>
+    `<tr><td>${pretty(item)}</td><td class="n">${fmt(n)}</td><td class="st">${stacksText(item, n)}</td></tr>`).join('')
+    + `<tr><td><b>Total</b></td><td class="n"><b>${fmt(total)}</b></td><td class="st">${fmt(slots)} stacks</td></tr>`;
+}
+
+async function copyMats() {
+  const text = `${S.entry.name} - materials\n` + S.mats.map(([item, n]) => {
+    const st = stacksText(item, n);
+    return `${pretty(item)}: ${fmt(n)}${st ? ` (${st})` : ''}`;
+  }).join('\n');
+  await navigator.clipboard.writeText(text);
+  status('Materials list copied.');
 }
 
 // ------------------------------------------------------------------------------- send to game
 async function sendToGame() {
-  if (!S.result) { status('Make a design first.'); return; }
-  const w = S.world || S.worlds[$('world').value];
-  if (!w) { status('Pick the world to send it to.'); return; }
-  const blocks = [...S.result.blocks].map(([k, s]) => [...k.split(',').map(Number), s]);
-  const res = await (await fetch('/api/export_blueprint', {
+  const e = S.entry, gd = S.gameDirs[$('gameDir').value];
+  if (!e || !gd) return;
+  const path = e.building && $('part').value === 'building' ? e.building : e.path;
+  const res = await getJSON('/api/send', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ gameDir: w.gameDir, worldId: w.worldId, dimension: 'minecraft_overworld', name: $('bpName').value || 'Studio design', blocks }),
-  })).json();
-  if (res.error) { status('Error: ' + res.error); return; }
-  status(`Sent ${res.blocks} blocks to the game.\nIn game, open J: "${$('bpName').value}" is listed there.\n${res.saved}`);
+    body: JSON.stringify({ path, gameDir: gd.path, name: $('sendName').value }),
+  });
+  $('cmd').textContent = res.command;
+  $('sent').hidden = false;
+  status(`Copied to ${gd.label}:\n${res.saved}\nThe build goes in with its corner at the block you look at; add 90/180/270 to rotate.`);
 }
 
-async function screenshot() {
+// ------------------------------------------------------------------------------- adding files
+async function addFiles(files) {
+  let last = null;
+  try {
+    for (const file of files) {
+      busy(`Adding ${file.name}…`);
+      last = (await getJSON('/api/upload?name=' + encodeURIComponent(file.name), { method: 'POST', body: file })).path;
+    }
+  } finally { busy(); }
+  await loadLibrary(last);
+}
+
+async function picture() {
   renderer.render(scene, camera);
   const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
-  const name = (S.style?.id || 'view') + '_' + Date.now();
-  const res = await (await fetch('/api/screenshot?name=' + encodeURIComponent(name), { method: 'POST', body: blob })).json();
-  status('Saved ' + res.saved);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (S.entry?.name || 'build').replace(/\W+/g, '_') + '.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 // ------------------------------------------------------------------------------- wiring
-const guard = fn => () => fn().catch(e => { console.error(e); status('Error: ' + e.message); });
-$('loadArea').onclick = guard(loadArea);
-$('flat').onclick = guard(loadFlat);
-$('recon').onclick = guard(buildFromPicture);
-$('export').onchange = guard(loadExport);
-$('pickPlot').onclick = () => {
-  if (!S.site) { status('Load terrain first.'); return; }
-  S.picking = [];
-  $('pickPlot').classList.add('active');
-  status('Click the first corner of the plot on the ground.');
-};
-$('front').onchange = () => { showPlot(); regenerate(); };
-$('style').onchange = () => selectStyle(Number($('style').value));
-for (const k of ['floors', 'floorHeight', 'maxWidth', 'maxDepth', 'roof', 'foundation']) {
-  $('p_' + k).onchange = () => { readControls(); regenerate(); };
-}
-$('styleJson').onchange = () => {
-  try { S.style = JSON.parse($('styleJson').value); syncControls(); regenerate(); }
-  catch (e) { status('JSON error: ' + e.message); }
-};
-$('tint').onchange = $('showDesign').onchange = () => rebuild();
-$('showBp').onchange = $('bp').onchange = guard(async () => {
-  S.blueprint = $('showBp').checked && S.blueprints[$('bp').value]
-    ? await getJSON('/api/blueprint?path=' + encodeURIComponent(S.blueprints[$('bp').value].path)) : null;
-  await rebuild();
-});
-$('picture').onchange = () => showPicture($('picture').value);
-$('upload').onchange = e => e.target.files[0] && uploadPicture(e.target.files[0]);
-$('picHide').onclick = () => { $('picture').value = ''; showPicture(''); };
-$('picSize').onclick = () => { const p = $('pic'); p.style.width = p.style.width === '60%' ? '' : '60%'; };
+const guard = fn => () => Promise.resolve().then(fn).catch(e => { console.error(e); busy(); status('Error: ' + e.message); });
+let layerTimer = null;
+$('layer').oninput = () => { clearTimeout(layerTimer); layerTimer = setTimeout(() => rebuild(), 60); };
+$('onlyLayer').onchange = () => rebuild();
+$('addFile').onclick = () => $('file').click();
+$('file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) guard(() => addFiles(f))(); };
+$('shot').onclick = guard(picture);
+$('copyMats').onclick = guard(copyMats);
 $('send').onclick = guard(sendToGame);
-$('viewFront').onclick = () => S.site && frame('front');
-$('viewTop').onclick = () => S.site && frame('top');
-$('viewIso').onclick = () => S.site && frame('iso');
-$('shot').onclick = guard(screenshot);
-init().catch(e => status('Error: ' + e.message));
+$('copyCmd').onclick = guard(async () => { await navigator.clipboard.writeText($('cmd').textContent); status('Command copied.'); });
+view.addEventListener('dragover', e => { e.preventDefault(); view.classList.add('dragging'); });
+view.addEventListener('dragleave', () => view.classList.remove('dragging'));
+view.addEventListener('drop', e => {
+  e.preventDefault();
+  view.classList.remove('dragging');
+  const f = [...e.dataTransfer.files];
+  if (f.length) guard(() => addFiles(f))();
+});
+// keyboard: up/down arrows step through layers
+window.addEventListener('keydown', e => {
+  if (!S.grid || e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    const l = $('layer');
+    l.value = Math.max(+l.min, Math.min(+l.max, +l.value + (e.key === 'ArrowUp' ? 1 : -1)));
+    l.oninput();
+  }
+});
+guard(() => loadLibrary())();
 
-// for quick testing from the console
-window.studio = { S, regenerate, rebuild, frame, loadArea, loadFlat };
+window.studio = { S, open, rebuild, frame };  // for poking at from the console

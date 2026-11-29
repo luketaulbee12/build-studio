@@ -6,45 +6,78 @@
   <title>Build Studio</title>
   <style>
     :root {
-      --bg: #12151a; --panel: #1b2028; --text: #e6e9ee; --muted: #8b95a5; --accent: #6aa8ff; --border: #2a313c;
-      --ok: #7cd992; --warn: #ffcf6a;
+      --bg: #12151a; --panel: #1b2028; --panel2: #222935; --text: #e6e9ee; --muted: #8b95a5; --accent: #6aa8ff;
+      --border: #2a313c; --ok: #7cd992; --warn: #ffcf6a;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
       font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; }
     #app { display: flex; height: 100%; }
-    aside { width: 320px; flex: none; background: var(--panel); border-right: 1px solid var(--border);
-      padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    aside { width: 340px; flex: none; background: var(--panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0; }
+    header { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }
     h1 { font-size: 16px; margin: 0; }
-    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 0; }
-    section { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .scroll { overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0;
+      display: flex; justify-content: space-between; align-items: baseline; }
+    h2 span { text-transform: none; letter-spacing: 0; }
+    section { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: 0; }
     label { color: var(--muted); font-size: 12px; }
-    select, button, input, textarea { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    select, button, input { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
       background: #232a34; color: var(--text); font: inherit; }
-    textarea { font: 12px/1.35 ui-monospace, Consolas, monospace; min-height: 180px; resize: vertical; }
     button { cursor: pointer; }
+    button:hover { border-color: #3a4554; }
     button.primary { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 600; }
-    button.active { outline: 2px solid var(--warn); }
+    button.on { background: #2d3a4d; border-color: var(--accent); }
     .row { display: flex; gap: 6px; align-items: center; }
     .row > * { flex: 1; }
     .row .k { flex: 0 0 auto; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .check { display: flex; gap: 6px; align-items: center; }
-    .check input { width: auto; }
-    #status { color: var(--muted); font-size: 12px; white-space: pre-wrap; }
+    .check input { width: auto; margin: 0; }
+    .muted { color: var(--muted); font-size: 12px; }
+    [hidden] { display: none !important; }
+
+    /* library */
+    #list { display: flex; flex-direction: column; gap: 4px; max-height: 34vh; overflow-y: auto; }
+    .entry { display: flex; gap: 4px; }
+    .item { text-align: left; padding: 7px 9px; display: flex; flex-direction: column; gap: 1px; background: var(--panel2); flex: 1; min-width: 0; }
+    .item b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .x { width: 30px; flex: none; padding: 0; color: var(--muted); background: var(--panel2); font-size: 15px; }
+    .x:hover { color: #ff8a8a; border-color: #ff8a8a66; }
+    .item b { font-weight: 600; }
+    .item small { color: var(--muted); font-size: 11px; }
+    .item.sel { border-color: var(--accent); background: #233046; }
+
+    /* view */
+    #layerVal { font-variant-numeric: tabular-nums; }
+    input[type=range] { padding: 0; accent-color: var(--accent); }
+
+    /* materials */
+    #mats { width: 100%; border-collapse: collapse; font-size: 12px; }
+    #mats td { padding: 3px 2px; border-bottom: 1px solid #252c37; }
+    #mats td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #mats td.st { color: var(--muted); text-align: right; white-space: nowrap; padding-left: 8px; }
+    #matsWrap { max-height: 30vh; overflow-y: auto; }
+    .cmd { font: 12px ui-monospace, Menlo, Consolas, monospace; background: #0f1319; border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 8px; user-select: all; word-break: break-all; }
+
+    #status { color: var(--muted); font-size: 12px; white-space: pre-wrap; padding: 8px 14px; border-top: 1px solid var(--border); }
     main { flex: 1; position: relative; min-width: 0; }
     canvas { display: block; }
     #hint { position: absolute; left: 12px; bottom: 10px; color: #ffffffd0; font-size: 12px;
       text-shadow: 0 1px 2px #000; pointer-events: none; }
-    #pic { position: absolute; right: 12px; top: 12px; width: 34%; max-width: 460px; display: none;
-      border: 2px solid #ffffff60; border-radius: 6px; background: #000; box-shadow: 0 4px 18px #0008; }
-    #pic img { display: block; width: 100%; border-radius: 4px; }
-    #pic .bar { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; }
-    #pic .bar button { width: auto; padding: 2px 8px; font-size: 11px; opacity: .85; }
+    #empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+      color: #1f3350; font-size: 15px; pointer-events: none; padding: 24px; }
+    #drop { position: absolute; inset: 10px; border: 3px dashed var(--accent); border-radius: 12px; background: #6aa8ff22;
+      display: none; align-items: center; justify-content: center; font-size: 18px; color: #fff; pointer-events: none; }
+    main.dragging #drop { display: flex; }
+    #busy { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #000a; color: #fff;
+      padding: 6px 12px; border-radius: 20px; font-size: 12px; display: none; }
     @media (max-width: 760px) {
       #app { flex-direction: column; }
-      aside { width: 100%; max-height: 50%; }
-      #pic { width: 45%; }
+      aside { width: 100%; max-height: 55%; }
     }
   </style>
   <script type="importmap">
@@ -57,78 +90,56 @@
 <body>
 <div id="app">
   <aside>
-    <h1>Build Studio</h1>
+    <header>
+      <h1>Build Studio</h1>
+      <p>Load a schematic, check it, place it in game.</p>
+    </header>
+    <div class="scroll">
 
-    <section>
-      <h2>1 · Terrain</h2>
-      <select id="world"></select>
-      <div class="row">
-        <input id="ax" type="number" placeholder="X" title="X (from F3)">
-        <input id="az" type="number" placeholder="Z" title="Z (from F3)">
-        <input id="ar" type="number" value="64" min="8" max="256" step="16" title="Radius in blocks (up to 256 = 32 chunks across)">
-      </div>
-      <button id="loadArea">Load area</button>
-      <button id="flat" title="Show the selected blueprint on flat grass (no world needed)">Superflat preview</button>
-      <select id="export"><option value="">…or an export from /design export</option></select>
-      <div class="check"><input type="checkbox" id="showBp"><label for="showBp">Show existing blueprint:</label></div>
-      <select id="bp"></select>
-    </section>
+      <section>
+        <h2>Active schematics <span id="count"></span></h2>
+        <div id="list"></div>
+        <button class="primary" id="addFile" title=".schem, .litematic or .nbt - you can also drop files on the view">Add schematic…</button>
+        <input id="file" type="file" accept=".schem,.litematic,.nbt,.schematic" multiple hidden>
+      </section>
 
-    <section>
-      <h2>2 · Plot</h2>
-      <button id="pickPlot">Pick plot (click 2 corners)</button>
-      <div class="row">
-        <label class="k" for="front">Front faces</label>
-        <select id="front">
-          <option>south</option><option>north</option><option>east</option><option>west</option>
-        </select>
-      </div>
-      <div id="plotInfo" style="color:var(--muted)">No plot yet.</div>
-    </section>
+      <section id="viewSec" hidden>
+        <h2>View <span id="dims"></span></h2>
+        <div>
+          <div class="row" style="justify-content:space-between"><label class="k" for="layer">Layers</label>
+            <span id="layerVal" class="muted"></span></div>
+          <input id="layer" type="range" min="0" max="0" value="0">
+        </div>
+        <div class="check"><input type="checkbox" id="onlyLayer"><label for="onlyLayer">Only this layer (building blocks)</label></div>
+        <button id="shot">Download picture</button>
+      </section>
 
-    <section>
-      <h2>3 · Design</h2>
-      <select id="style"></select>
-      <div class="grid2">
-        <div><label>Floors</label><input id="p_floors" type="number" min="1" max="6"></div>
-        <div><label>Storey height</label><input id="p_floorHeight" type="number" min="3" max="7"></div>
-        <div><label>Max width</label><input id="p_maxWidth" type="number" min="0" max="40"></div>
-        <div><label>Max depth</label><input id="p_maxDepth" type="number" min="0" max="40"></div>
-        <div><label>Roof</label><select id="p_roof"><option>gable</option><option>hip</option><option>flat</option></select></div>
-        <div><label>Foundation</label><select id="p_foundation"><option>auto</option><option>solid</option><option>stilts</option></select></div>
-      </div>
-      <details>
-        <summary style="cursor:pointer;color:var(--muted)">All settings (JSON)</summary>
-        <textarea id="styleJson" spellcheck="false"></textarea>
-      </details>
-      <div class="check"><input type="checkbox" id="tint"><label for="tint">Tint design blocks</label></div>
-      <div class="check"><input type="checkbox" id="showDesign" checked><label for="showDesign">Show design</label></div>
-    </section>
+      <section id="matSec" hidden>
+        <h2>Materials <span id="matTotal"></span></h2>
+        <div id="matsWrap"><table id="mats"></table></div>
+        <button id="copyMats">Copy list</button>
+      </section>
 
-    <section>
-      <h2>4 · Inspiration</h2>
-      <select id="picture"><option value="">(none)</option></select>
-      <input id="upload" type="file" accept="image/*">
-      <div class="row">
-        <input id="reconWidth" type="number" value="16" min="6" max="96" title="How many blocks wide the building should be">
-        <button id="recon" title="Turn the selected picture into a blueprint (3D model, then blocks). Takes ~3 minutes.">Build from picture</button>
-      </div>
-    </section>
+      <section id="sendSec" hidden>
+        <h2>Send to game</h2>
+        <select id="gameDir"></select>
+        <select id="part" title="What the auto-builder should get"></select>
+        <input id="sendName" placeholder="File name">
+        <button class="primary" id="send">Send to game</button>
+        <div id="sent" hidden>
+          <div class="muted">In game, stand where it should go and run:</div>
+          <div class="cmd" id="cmd"></div>
+          <button id="copyCmd">Copy command</button>
+        </div>
+      </section>
 
-    <section>
-      <h2>5 · Send to game</h2>
-      <input id="bpName" placeholder="Blueprint name">
-      <button class="primary" id="send">Send to game</button>
-    </section>
-
-    <div class="row">
-      <button id="viewFront">Front</button><button id="viewTop">Top</button><button id="viewIso">3/4</button>
     </div>
-    <button id="shot">Save screenshot</button>
-    <div id="status">Pick a world, type the X/Z of the spot (F3 in game), and Load area.</div>
+    <div id="status">Add a schematic to start.</div>
   </aside>
   <main id="view">
-    <div id="pic"><div class="bar"><button id="picSize">Bigger</button><button id="picHide">Hide</button></div><img id="picImg" alt="Inspiration"></div>
+    <div id="empty">Add a schematic, or drop a .schem / .litematic file here.</div>
+    <div id="busy"></div>
+    <div id="drop">Drop to add this schematic</div>
     <div id="hint">Drag to orbit · right-drag to pan · scroll to zoom</div>
   </main>
 </div>
